@@ -74,6 +74,53 @@ test('bare clone has exactly one independent commit with no remotes', () => {
   assert.equal(git(base, ['remote']), '');
   clean(base);
 });
+test('app addition adds missing public registry routing without replacing user settings', async (context) => {
+  const folder = target(context);
+  const file = path.join(folder, '.npmrc');
+  const custom =
+    '# project settings\nengine-strict=true\nsave-exact=true\n@other:registry=https://example.invalid/\n';
+  writeFileSync(file, custom);
+  git(folder, ['add', '.npmrc']);
+  git(folder, ['commit', '-m', 'chore: configure project registry']);
+  await appendTemplate(source, folder, { appName: 'web' }, { run: noCommands });
+  assert.equal(
+    readFileSync(file, 'utf8'),
+    custom + '@ttesjt:registry=https://registry.npmjs.org/\n'
+  );
+  clean(folder);
+});
+test('conflicting scope routing aborts app addition without touching target files or custom data', async (context) => {
+  const folder = target(context);
+  const file = path.join(folder, '.npmrc');
+  const configured = '@ttesjt:registry=https://npm.pkg.github.com/\n';
+  writeFileSync(file, configured);
+  git(folder, ['add', '.npmrc']);
+  git(folder, ['commit', '-m', 'chore: configure project registry']);
+  mkdirSync(path.join(folder, '.local'));
+  const local = path.join(folder, '.local/notes.json');
+  writeFileSync(local, '{"untouched":true}');
+  const before = head(folder);
+  let commands = 0;
+  await assert.rejects(
+    appendTemplate(
+      source,
+      folder,
+      { appName: 'web' },
+      {
+        run: async () => {
+          commands++;
+        },
+      }
+    ),
+    /Conflicting target registry/u
+  );
+  assert.equal(commands, 0);
+  assert.equal(head(folder), before);
+  assert.equal(readFileSync(file, 'utf8'), configured);
+  assert.equal(readFileSync(local, 'utf8'), '{"untouched":true}');
+  assert.equal(existsSync(path.join(folder, 'apps/web')), false);
+  clean(folder);
+});
 test('app addition creates one own commit and preserves ignored data, README and license choice', async (context) => {
   const folder = target(context);
   const custom = path.join(folder, '.local/personal.json');

@@ -51,11 +51,13 @@ if (!sourceOnly) {
         destination,
         '--name',
         '@template-check/workspace',
+        '--app-name',
+        'website',
         '--offline',
         '--browser',
       ],
       env,
-      verify: () => verifyGeneratedWorkspace(destination, [['web', 'plain-next']]),
+      verify: () => verifyGeneratedWorkspace(destination, [['website', 'plain-next']]),
     },
     {
       args: [
@@ -72,7 +74,7 @@ if (!sourceOnly) {
       env,
       verify: () =>
         verifyGeneratedWorkspace(destination, [
-          ['web', 'plain-next'],
+          ['website', 'plain-next'],
           ['editor', 'studio'],
         ]),
     },
@@ -104,16 +106,22 @@ if (!sourceOnly) {
     }
   );
 }
-for (const command of commands) {
-  const code = await runProcesses([pnpmCommand(command.args)], { cwd: root, env: command.env });
-  if (code !== 0) {
-    process.exitCode = code;
-    break;
+async function runCommands(selected) {
+  for (const command of selected) {
+    const code = await runProcesses([pnpmCommand(command.args)], {
+      cwd: command.cwd ?? root,
+      env: command.env,
+    });
+    if (code !== 0) {
+      process.exitCode = code;
+      return;
+    }
+    command.verify?.();
   }
-  command.verify?.();
 }
+await runCommands(commands);
 if (!sourceOnly && !process.exitCode) {
-  await verifyNamespaceInputsFlow(destination, 'web', env);
+  await verifyNamespaceInputsFlow(destination, 'website', env);
   await verifyNamespaceInputsFlow(plainDestination, 'welcome', env);
   await verifyPageErrorRecovery(plainDestination, 'welcome', env, {
     verificationParent: verificationRoot,
@@ -121,7 +129,35 @@ if (!sourceOnly && !process.exitCode) {
   await verifyTrackingIsolation(destination, env);
   await verifyStudioInputsFlow(destination, 'editor', env);
   await verifyConfiguredTracking(plainDestination, 'welcome', configuredEnv);
+  await runCommands([
+    {
+      args: [
+        'template:clone',
+        '--target',
+        destination,
+        '--name',
+        'showcase',
+        '--template',
+        'portfolio',
+        '--setup-with-demo',
+        '--offline',
+      ],
+      env,
+      verify: () =>
+        verifyGeneratedWorkspace(
+          destination,
+          [
+            ['website', 'plain-next'],
+            ['editor', 'studio'],
+            ['showcase', 'portfolio'],
+          ],
+          { adapters: ['cloudflare', 'node-storage'] }
+        ),
+    },
+    { args: ['test:e2e', '--app', 'showcase'], env, cwd: destination },
+  ]);
   for (const cwd of [destination, plainDestination]) {
+    if (process.exitCode) break;
     const code = await runProcesses([pnpmCommand(['install', '--frozen-lockfile', '--offline'])], {
       cwd,
       env,

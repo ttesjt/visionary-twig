@@ -3,8 +3,8 @@ import path from 'node:path';
 import { parse } from 'yaml';
 import { DEPENDENCY_GROUPS } from './workspace-discovery.mjs';
 import { checkPrivateWorkspaceIdentity } from './package-policy.mjs';
+import { PUBLIC_NPM_REGISTRY as PUBLIC_REGISTRY } from './package-registry.mjs';
 
-const PUBLIC_REGISTRY = 'https://registry.npmjs.org/';
 const EXACT_VERSION = /^\d+\.\d+\.\d+(?:-[\da-z.-]+)?$/iu;
 
 /** Publication identity is a source-directory privilege, never a manifest opt-out. */
@@ -80,6 +80,7 @@ export function checkPublishedConsumers(root, workspaces, errors, { checkInstall
         const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
         if (
           realpathSync(installed) === realpathSync(source.directory) ||
+          manifest.name !== name ||
           manifest.version !== version
         )
           errors.push(

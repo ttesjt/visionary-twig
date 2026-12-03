@@ -24,6 +24,7 @@
   ],
   "directories": [],
   "configurations": {
+    "scaffolds/node/.npmrc": ".npmrc",
     "scaffolds/LICENSE-MIT-0": "LICENSE",
     "scaffolds/node/.gitignore": ".gitignore",
     "scaffolds/node/.prettierignore": ".prettierignore",

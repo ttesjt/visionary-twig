@@ -23,7 +23,6 @@ export function copyWorkspaceFoundation(root, destination, preset) {
     copySource(inside(root, source), inside(destination, target));
   for (const [source, target] of Object.entries(definition.documents))
     copySource(inside(root, source), inside(destination, target));
-  copySource(path.join(root, 'scaffolds/monorepo/.npmrc'), path.join(destination, '.npmrc'));
   copySource(
     path.join(scaffoldDirectory(root, preset), 'AGENTS.md'),
     path.join(destination, 'AGENTS.md')

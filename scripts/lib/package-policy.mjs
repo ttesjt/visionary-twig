@@ -264,7 +264,7 @@ export function checkPackageWorkspace(root, { groups, policies, rules = {}, chec
           reportImport(
             'undeclared ' + (source && !test ? 'runtime ' : '') + 'dependency ' + dependency
           );
-        if (imported) {
+        if (imported && (imported.category !== 'published' || imported === workspace)) {
           const subpath =
             specifier === dependency ? '.' : './' + specifier.slice(dependency.length + 1);
           if (!exported(imported.manifest.exports, subpath))
