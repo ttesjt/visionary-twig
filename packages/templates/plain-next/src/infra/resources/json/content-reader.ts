@@ -1,2 +1,2 @@
-export { createContentReader } from '@frontend/text-catalog/resource/content';
-export type { ContentReadView } from '@frontend/text-catalog/resource/content';
+export { createContentReader } from '@ttesjt/text-catalog/resource/content';
+export type { ContentReadView } from '@ttesjt/text-catalog/resource/content';

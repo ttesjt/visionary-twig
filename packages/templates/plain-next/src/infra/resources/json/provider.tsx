@@ -6,7 +6,7 @@ import {
   JsonResource,
   type JsonReadView,
   type JsonSchemas,
-} from '@frontend/json-resources/resource';
+} from '@ttesjt/json-resources/resource';
 import { type ResourcePlan, type PreparedResources } from '@frontend/resource-runtime';
 import type { ResourceScopeDefinition } from '../../../site/resource-scopes';
 import { configSchemas, contentSchemas, jsonPlan, type JsonKind } from './registry';

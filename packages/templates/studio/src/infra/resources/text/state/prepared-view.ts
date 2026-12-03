@@ -3,8 +3,8 @@ import type {
   TextReadView,
   TextViewDictionary,
   TextResourceOptions,
-} from '@frontend/text-catalog/resource';
-import { TextResource } from '@frontend/text-catalog/resource';
+} from '@ttesjt/text-catalog/resource';
+import { TextResource } from '@ttesjt/text-catalog/resource';
 import {
   namespaceRegistry,
   textLocale,

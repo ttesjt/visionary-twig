@@ -3,7 +3,7 @@ import {
   type ResourcePlan,
   type PreparedResources,
 } from '@frontend/resource-runtime';
-import { sameJson } from '@frontend/json-resources/resource';
+import { sameJson } from '@ttesjt/json-resources/resource';
 import { selectPreparedResources } from './prepared';
 
 export interface NamespaceBatch {

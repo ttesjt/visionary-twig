@@ -9,8 +9,8 @@ test('schema stays pure and public server rendering excludes editor/client entry
   // Follow reviewed neutral entries instead of trusting their transitive imports.
   const schemaEntries = [
     '@frontend/content-blocks/schema',
-    '@frontend/text-catalog',
-    '@frontend/json-resources',
+    '@ttesjt/text-catalog',
+    '@ttesjt/json-resources',
     '@frontend/ui/layout-options',
     '@frontend/ui-document',
     '@frontend/ui-document/inspection',

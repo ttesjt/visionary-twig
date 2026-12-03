@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { textTemplateSchema } from '@frontend/text-catalog';
+import { textTemplateSchema } from '@ttesjt/text-catalog';
 import { studioShellTextCatalogSchema } from '@frontend/studio/shell/text-catalog';
 import { studioDiscardTextSchema } from '@frontend/studio/navigation/text-catalog';
 import { STUDIO_PAGE_IDS } from './page-ids.ts';

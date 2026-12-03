@@ -1,7 +1,7 @@
 import { projectFileScope } from './resources';
 import 'server-only';
 import { cache } from 'react';
-import { composeTextViews } from '@frontend/text-catalog/resource';
+import { composeTextViews } from '@ttesjt/text-catalog/resource';
 import type { ProjectSummary } from '@frontend/portfolio/contracts';
 import type { ScopeSnapshots } from '../../../infra/resources';
 import { prepareScopeResources, serverContent, serverText } from '../../../infra/resources/server';

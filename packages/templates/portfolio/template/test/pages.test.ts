@@ -5,7 +5,7 @@ const PROJECT_FILE_PAGE = {
   filename: 'field-notes.json',
 } as const;
 import { expect, it, vi } from 'vitest';
-import { composeTextViews } from '@frontend/text-catalog/resource';
+import { composeTextViews } from '@ttesjt/text-catalog/resource';
 import { restoreResourceSnapshot } from '@frontend/resource-runtime';
 import { planResourceScope } from '../../src/infra/resources';
 import { serverContent, serverText } from '../../src/infra/resources/server';

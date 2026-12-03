@@ -1,5 +1,5 @@
 import 'server-only';
-import { JsonResource } from '@frontend/json-resources/resource';
+import { JsonResource } from '@ttesjt/json-resources/resource';
 import { jsonDefinition } from '../infra/resources';
 import { readGeneratedJsonURL } from '../infra/resources/server';
 import { configSchemas, type AppConfig } from './config-schema';

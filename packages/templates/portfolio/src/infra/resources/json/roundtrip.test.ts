@@ -4,13 +4,13 @@ import { z } from 'zod';
 import { mkdtemp, writeFile, readFile, rm, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { prepareData } from '@frontend/json-resources/node';
-import { jsonResourcesDefinition } from '@frontend/json-resources/resource/node';
+import { prepareData } from '@ttesjt/json-resources/node';
+import { jsonResourcesDefinition } from '@ttesjt/json-resources/resource/node';
 import {
   JsonResource,
   validateJsonArtifact,
   type JsonResourceInput,
-} from '@frontend/json-resources/resource';
+} from '@ttesjt/json-resources/resource';
 import {
   createResourcePlan,
   prepareResourcePlan,

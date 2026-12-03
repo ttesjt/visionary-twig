@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { jsonResourceManifestSchema } from '@frontend/json-resources/resource';
+import { jsonResourceManifestSchema } from '@ttesjt/json-resources/resource';
 const jsonResources = '**/resources/json/**';
 const notesResources = '**/resources/json/content/*/making-notes.json';
 
