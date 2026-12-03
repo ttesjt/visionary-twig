@@ -16,6 +16,14 @@ new package version first.
 - `packages/adapters` holds concrete runtime and provider implementations.
 - Root scripts and tooling handle discovery, installation policy, builds and checks.
 
+Text Catalog and JSON Resources are external npm dependencies
+(`@ttesjt/text-catalog` and `@ttesjt/json-resources`). Their source workspaces and
+release tools are not copied here. You own the dictionaries, configuration,
+content and generated outputs; resource APIs come from the pinned package
+versions. Project-local `.npmrc` routing selects the public npm registry.
+To upgrade them, update consuming manifests together, refresh the lockfile and
+run validation. Ordinary copied shared packages remain editable workspace source.
+
 Shared does not depend on site/apps/adapters. Site does not depend on concrete
 adapters. Adapters do not depend on app/site internals. Apps create integrations
 and inject ports. All dependency groups and transitive provider chains participate

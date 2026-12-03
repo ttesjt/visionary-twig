@@ -4,6 +4,13 @@ The templates prepare flat UI dictionaries by locale and namespace. Use
 `text-resources.config.ts` to declare locales, namespaces and a reference
 language. The tracked reference JSON defines allowed keys and placeholders.
 
+Runtime/readers and text preparation come from
+[`@ttesjt/text-catalog`](https://www.npmjs.com/package/@ttesjt/text-catalog).
+[`@ttesjt/json-resources`](https://www.npmjs.com/package/@ttesjt/json-resources)
+provides the JSON resource and preparation engine. Generated projects install
+fixed npm versions, without copying these package sources. The host owns input
+declarations, resource plans, Providers and the loading lifecycle.
+
 ## Files and commands
 
 | Path                                                  | Purpose                                      |

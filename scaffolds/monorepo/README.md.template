@@ -60,6 +60,11 @@ You own the package source in this workspace and can add or edit packages.
   and `src/infra` holds the mechanisms they configure.
 - After changing resource inputs, run `pnpm app:prepare --all` at the root.
 
+Text Catalog and JSON Resources are pinned npm dependencies (`@ttesjt/text-catalog`
+and `@ttesjt/json-resources`). Their source is not copied here. You own the resource
+JSON and generated outputs. Keep the project `.npmrc` public registry routing when
+installing, and update consuming manifests and the lockfile together when upgrading.
+
 Future templates can reuse your local `shared` and `adapters` packages. Changes
 to their public interfaces or behavior can block an import or break the new app.
 Review the tradeoffs before editing either layer. [Template import compatibility](docs/architecture.md#compatibility-when-importing-templates).

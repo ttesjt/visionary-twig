@@ -40,7 +40,11 @@ in `scaffolds/monorepo/delivery.json`, and the Node allowlist in
 `scaffolds/node/delivery.json`. package.base.json owns target scripts/tool dependencies; toolchain
 versions come from the source package.json and catalog. Workspace paths are apps,
 shared, site and adapters, with no template path. Default shared delivery includes
-all neutral shared packages; empty app/site/adapter directories have README guides.
+all clone-delivered neutral shared packages; empty app/site/adapter directories have README guides.
+`packages/shared/published` is excluded from every copy, dependency closure and
+package-name mapping. Text and JSON Resources are installed as fixed npm versions
+under `@ttesjt`, retaining that identity when the target scope changes. Neither
+their source workspaces nor release tooling become part of the generated project.
 The Node foundation delivers NodeNext configuration, package policy and tasks, CI,
 and package development guides. Shared compiler, lint, testing, policy and
 generation mechanisms have one implementation.
@@ -77,6 +81,12 @@ name can be reused at its recorded shared path.
 Root contributions merge named keys; conflicts fail instead of replacing user
 settings. Existing README/docs/default-app selection stay user-owned. New ports
 avoid all declared existing app dev/test ports.
+
+Frontend targets have project-local `@ttesjt:registry=https://registry.npmjs.org/`
+routing, so global scope settings cannot redirect public resource dependencies.
+App addition preserves other `.npmrc` content, appends missing routing and rejects
+an explicit conflicting route or a symlink before publication. The Node preset
+does not deliver this frontend dependency/routing requirement.
 
 Source provenance records commit plus dirty state, not a dependency on source Git
 objects. .workspace-template.json tracks schema version, package identities and app

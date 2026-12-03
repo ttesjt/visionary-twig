@@ -26,6 +26,10 @@ projects. This project gives you that foundation in a pnpm monorepo, so you can 
 Visionary Twig includes a scalable monorepo structure, documented package boundaries, coding standards, shared build and test commands,
 and CI.
 
+Text and JSON resource tools are consumed as the public npm packages
+`@ttesjt/text-catalog` and `@ttesjt/json-resources`. Their maintained sources live
+in `packages/shared/published` and are excluded from generated projects.
+
 Other than the infrastructures, the repository also ships Next.js templates on top of the shared foundation.
 The web starter lets you customize text, settings, and sample content in JSON.
 An optional Studio project provides local visual editing and preview.
@@ -129,5 +133,6 @@ Generated workspaces start with MIT-0. You can replace or remove the default
 license, choose your own copyright notice, or keep your project private.
 Attribution to Visionary Twig is optional under MIT-0. Third-party code and
 assets retain their own licenses.
+The separately installed resource packages retain their MIT licenses.
 
 README structure inspired by [Best-README-Template](https://github.com/othneildrew/Best-README-Template).

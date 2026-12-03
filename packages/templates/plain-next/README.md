@@ -168,7 +168,7 @@ generateStaticParams. SSR/CSR scenario pages use connection() for request render
 start. Resource loading does not require a blanket force-dynamic setting.
 
 See [resource initialization](../../../docs/common/resource-initialization.md) and the
-[text package](../../shared/text-catalog/README.md) for contracts, errors and limits.
+[text package](https://www.npmjs.com/package/@ttesjt/text-catalog) for contracts, errors and limits.
 
 ## Text example placement
 
