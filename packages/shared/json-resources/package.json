@@ -57,5 +57,6 @@
     "./node": "node",
     "./resource": "pure",
     "./resource/node": "node"
-  }
+  },
+  "license": "MIT"
 }

@@ -47,7 +47,9 @@
     "library:clone": "node scripts/clone-library.mjs",
     "check:templates": "node scripts/check-template-foundation.mjs",
     "release:text-catalog": "node scripts/release-text-catalog.mjs",
-    "verify:release:text-catalog": "node scripts/verify-text-catalog-release.mjs"
+    "verify:release:text-catalog": "node scripts/verify-text-catalog-release.mjs",
+    "release:json-resources": "node scripts/release-json-resources.mjs",
+    "verify:release:json-resources": "node scripts/verify-json-resources-release.mjs"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",

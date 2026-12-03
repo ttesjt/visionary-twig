@@ -1,0 +1,36 @@
+import { z } from 'zod';
+import { JsonResource, type JsonReadView } from '@ttesjt/json-resources/resource';
+import { type PreparedDefinition, resolvePrepared, prepareData } from '@ttesjt/json-resources/node';
+import { jsonResourcesDefinition } from '@ttesjt/json-resources/resource/node';
+import { textResourcesDefinition } from '@ttesjt/text-catalog/resource/node';
+
+const schemas = { main: z.object({ count: z.number(), items: z.array(z.string()) }) };
+const view: JsonReadView<typeof schemas> = new JsonResource(schemas, [
+  { namespace: 'main', version: '1', value: { count: 1, items: ['One'] } },
+]).createView();
+const count: number = view.get('main').count;
+// @ts-expect-error Reader values are deeply readonly.
+view.get('main').items.push('Two');
+// @ts-expect-error Namespace names are inferred from schemas.
+view.get('missing');
+const textDefinition: PreparedDefinition = textResourcesDefinition({
+  version: 1,
+  contentVersion: 'v1',
+  locales: ['en'],
+  namespaces: ['main'],
+});
+void prepareData('/unused-typecheck-path', textDefinition);
+const definition: PreparedDefinition = jsonResourcesDefinition({
+  version: 1,
+  kind: 'content',
+  resources: {
+    main: {
+      schema: schemas.main,
+      schemaVersion: '1',
+      defaults: 'main.json',
+      custom: '.local/main.json',
+    },
+  },
+});
+void resolvePrepared('/unused-typecheck-path', definition);
+void count;

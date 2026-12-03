@@ -25,8 +25,8 @@ owning package's public contract.
 
 ## Documentation ownership
 
-Maintainers publishing the standalone Text package can follow
-[Text Catalog release](template-repository/text-catalog-release.md).
+Maintainers publishing the standalone resource packages can follow
+[resource package releases](template-repository/resource-package-releases.md).
 
 - [Common standards and resource contracts](common/) are maintained once and
   delivered where applicable. They do not depend on external engineering records.

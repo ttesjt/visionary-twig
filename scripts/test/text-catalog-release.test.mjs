@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { emitReleaseModules, moduleSpecifiers } from '../releases/text-catalog/modules.mjs';
+import { emitReleaseModules, moduleSpecifiers } from '../releases/lib/modules.mjs';
 import { readReleaseConfiguration } from '../releases/text-catalog/manifest.mjs';
 import { buildTextCatalogRelease } from '../releases/text-catalog/build.mjs';
 
