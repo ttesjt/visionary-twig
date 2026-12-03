@@ -1,0 +1,40 @@
+import { z } from 'zod';
+import { TextResource, type TextReadView } from '@ttesjt/text-catalog/resource';
+import { createTextResourceContext } from '@ttesjt/text-catalog/resource/react';
+import { textResourcesDefinition } from '@ttesjt/text-catalog/resource/node';
+import { createContentReader, type ContentReadView } from '@ttesjt/text-catalog/resource/content';
+
+const contracts = { main: { title: {}, greeting: { name: true } } } as const;
+const resource = new TextResource(contracts, [
+  {
+    locale: 'en',
+    dictionaries: [
+      {
+        namespace: 'main',
+        dictionary: { title: 'Welcome', greeting: 'Hello {name}' },
+        version: 'v1',
+      },
+    ],
+  },
+]);
+const view: TextReadView<typeof contracts> = resource.createView('en');
+view.getText('main', 'greeting', { name: 'Reader' });
+// @ts-expect-error Generated contracts reject unknown keys.
+view.getText('main', 'absent');
+// @ts-expect-error Generated contracts reject unknown variables.
+view.getText('main', 'greeting', { wrong: 'Reader' });
+createTextResourceContext<typeof contracts>();
+
+const definition = textResourcesDefinition({
+  version: 1,
+  contentVersion: 'v1',
+  locales: ['en'],
+  namespaces: ['main'],
+});
+void definition.resolve(async () => ({ title: 'Welcome' }), 'auto');
+
+const schema = z.strictObject({ title: z.string() });
+declare const raw: Pick<ContentReadView<{ base: typeof schema }>, 'namespaces' | 'has' | 'get'>;
+const content = createContentReader<{ base: typeof schema }>(raw);
+const title: string = content.getResolved('base', { text: view }).title;
+void title;
