@@ -1,1 +1,1 @@
-export { textLocaleSchema as projectLocaleSchema } from '@frontend/text-catalog';
+export { textLocaleSchema as projectLocaleSchema } from '@ttesjt/text-catalog';

@@ -620,12 +620,12 @@ importers:
       '@frontend/storage':
         specifier: workspace:*
         version: link:../../shared/storage
-      '@frontend/text-catalog':
-        specifier: workspace:*
-        version: link:../../shared/text-catalog
       '@frontend/ui-document':
         specifier: workspace:*
         version: link:../../shared/ui-document
+      '@ttesjt/text-catalog':
+        specifier: 0.1.1
+        version: 0.1.1(react@19.3.1)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -672,15 +672,15 @@ importers:
       '@frontend/puck-adapter':
         specifier: workspace:*
         version: link:../../shared/puck-adapter
-      '@frontend/text-catalog':
-        specifier: workspace:*
-        version: link:../../shared/text-catalog
       '@frontend/ui':
         specifier: workspace:*
         version: link:../../shared/ui
       '@frontend/ui-document':
         specifier: workspace:*
         version: link:../../shared/ui-document
+      '@ttesjt/text-catalog':
+        specifier: 0.1.1
+        version: 0.1.1(react@19.3.1)
       zod:
         specifier: 'catalog:'
         version: 4.6.7

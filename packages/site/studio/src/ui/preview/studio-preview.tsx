@@ -1,4 +1,4 @@
-import { formatText } from '@frontend/text-catalog';
+import { formatText } from '@ttesjt/text-catalog';
 import { useStudioTextCatalog } from '../text/context.js';
 import { useId, useState, type ReactNode } from 'react';
 import { Button } from '@frontend/ui';

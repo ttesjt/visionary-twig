@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { formatText } from '@frontend/text-catalog';
+import { formatText } from '@ttesjt/text-catalog';
 import { useStudioTextCatalog } from '../text/context.js';
 import type { StudioFileActionsProps } from './file-actions.js';
 import type { ProjectSession } from '../session/use-project-session.js';
