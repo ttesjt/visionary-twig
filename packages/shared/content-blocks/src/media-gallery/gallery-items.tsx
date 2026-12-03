@@ -1,6 +1,6 @@
 import { useRef, type ReactElement } from 'react';
 import { MediaFigure } from '../media/media-figure.js';
-import { formatText } from '@frontend/text-catalog';
+import { formatText } from '@ttesjt/text-catalog';
 import { resolveGalleryText, type GalleryText } from '../media/media-text.schema.js';
 import { useStripDrag } from './use-strip-drag.js';
 import { mediaPresentationAttributes } from '../media/media-presentation.js';

@@ -50,7 +50,7 @@ Preparation defaults to `auto`. Text/config definitions merge each existing over
 
 appConfigDefinition also accepts {version, resources} for opt-in scoped config.
 Each resource declares schema, schemaVersion, defaults and custom paths, using
-@frontend/json-resources/resource/node. Existing {version, schema} applications
+@ttesjt/json-resources/resource/node. Existing {version, schema} applications
 keep their single app.json preparation format. The resource format also emits
 app.json, with prepared.json and per-resource revision metadata. Runtime can use
 JsonResource for typed, immutable namespace reads and inherited views.

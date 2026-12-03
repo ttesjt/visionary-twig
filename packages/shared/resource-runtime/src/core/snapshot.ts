@@ -1,4 +1,4 @@
-import { assertSafeData, freezePreparedData } from '@frontend/json-resources';
+import { assertSafeData, freezePreparedData } from '@ttesjt/json-resources';
 import { RESOURCE_SNAPSHOT_VERSION } from './constants.js';
 import { createResourcePlan } from './plan.js';
 import {

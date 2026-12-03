@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { z } from 'zod';
-import { JsonResource } from '@frontend/json-resources/resource';
+import { JsonResource } from '@ttesjt/json-resources/resource';
 import { contentTextReferenceSchema } from '../content.js';
 import { createContentReader } from '../content.js';
 

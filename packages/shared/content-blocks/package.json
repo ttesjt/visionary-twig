@@ -74,10 +74,10 @@
     "@frontend/ui": "workspace:*",
     "zod": "catalog:",
     "lucide-react": "catalog:",
-    "@frontend/text-catalog": "workspace:*",
     "react-photo-view": "catalog:",
     "embla-carousel": "catalog:",
     "embla-carousel-react": "catalog:",
-    "embla-carousel-fade": "catalog:"
+    "embla-carousel-fade": "catalog:",
+    "@ttesjt/text-catalog": "0.1.1"
   }
 }

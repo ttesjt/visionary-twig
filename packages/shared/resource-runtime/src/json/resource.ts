@@ -2,7 +2,7 @@ import {
   JsonResource,
   type JsonResourceInput,
   type JsonSchemas,
-} from '@frontend/json-resources/resource';
+} from '@ttesjt/json-resources/resource';
 import { ResourceError, type PreparedResources, type ResourcePlan } from '../core/contracts.js';
 
 function known<R extends JsonSchemas>(schemas: R, name: string): name is keyof R & string {

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { assertSafeData, freezePreparedData } from '@frontend/json-resources';
+import { assertSafeData, freezePreparedData } from '@ttesjt/json-resources';
 import { TEXT_VARIABLE_NAME } from '../../catalog/template.js';
 import { textLocaleSchema } from '../../locale.js';
 import { TEXT_CONTRACT_VERSION } from './constants.js';

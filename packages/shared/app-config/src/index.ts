@@ -1,4 +1,4 @@
-import { assertSafeData, freezePreparedData } from '@frontend/json-resources';
+import { assertSafeData, freezePreparedData } from '@ttesjt/json-resources';
 import { z } from 'zod';
 /** Configuration is language-independent and validated at its owning app boundary. */
 export function createAppConfigReader<S extends z.ZodType>(schema: S, input: unknown) {

@@ -54,8 +54,8 @@
     "zod": "catalog:"
   },
   "dependencies": {
-    "@frontend/json-resources": "workspace:*",
-    "swr": "catalog:"
+    "swr": "catalog:",
+    "@ttesjt/json-resources": "0.1.0"
   },
   "peerDependencies": {
     "react": "catalog:"

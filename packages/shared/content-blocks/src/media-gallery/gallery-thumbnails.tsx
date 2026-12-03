@@ -1,4 +1,4 @@
-import { formatText } from '@frontend/text-catalog';
+import { formatText } from '@ttesjt/text-catalog';
 import { resolveGalleryText, type GalleryText } from '../media/media-text.schema.js';
 import { Button } from '@frontend/ui';
 import type { ReactElement } from 'react';
