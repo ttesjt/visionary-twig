@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { textResourcesDefinition } from '@ttesjt/text-catalog/resource/node';
 
-// A separate host integration check deliberately supplies the existing filesystem engine.
-const { prepareData, checkPrepared } = await import(pathToFileURL(process.argv[2]).href);
+import { prepareData, checkPrepared } from '@ttesjt/json-resources/node';
 const app = path.resolve('engine-app');
 const write = async (file, value) => {
   const target = path.join(app, file);

@@ -49,7 +49,10 @@ paths. They also combine the engine with Text Catalog `0.1.0`. The source suite
 adds interruption/rollback and the remaining policy regressions.
 
 Text verification covers its runtime, React Context, Content references and
-preparation definitions. Follow the same flow with the Text commands and archive.
+preparation definitions using the public JSON Resources engine. Text Catalog
+declares an exact public JSON Resources version, and the emitter rewrites source
+workspace imports to public runtime/type imports without embedding the dependency.
+Follow the same flow with the Text commands and archive.
 Both verification flows use the selected output directory and project-scoped
 registry configuration, preserving the developer's global scope routing.
 

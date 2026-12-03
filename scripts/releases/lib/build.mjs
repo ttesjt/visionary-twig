@@ -9,7 +9,13 @@ import { emitReleaseModules } from './modules.mjs';
 export async function buildRelease(
   root,
   destination,
-  { directory, readme, embeddedDirectories = [] }
+  {
+    directory,
+    readme,
+    embeddedDirectories = [],
+    dependencyDirectories = embeddedDirectories,
+    dependencyMappings = {},
+  }
 ) {
   try {
     await lstat(destination);
@@ -20,7 +26,8 @@ export async function buildRelease(
   const { source, embedded, manifest } = readReleaseConfiguration(
     root,
     directory,
-    embeddedDirectories
+    embeddedDirectories,
+    dependencyMappings
   );
   const compiler = fileURLToPath(import.meta.resolve('typescript/lib/tsc.js'));
   const compilation = spawnSync(
@@ -28,7 +35,7 @@ export async function buildRelease(
     [
       compiler,
       '--build',
-      ...[...embeddedDirectories, directory].map((entry) => entry + '/tsconfig.build.json'),
+      ...[...dependencyDirectories, directory].map((entry) => entry + '/tsconfig.build.json'),
       '--force',
     ],
     { cwd: root, stdio: 'inherit' }
@@ -56,7 +63,10 @@ export async function buildRelease(
       new Set([
         ...Object.keys(manifest.dependencies),
         ...Object.keys(manifest.peerDependencies ?? {}),
-      ])
+      ]),
+      Object.fromEntries(
+        Object.entries(dependencyMappings).map(([name, entry]) => [name, entry.name])
+      )
     );
     await writeFile(path.join(stage, 'package.json'), JSON.stringify(manifest, null, 2) + '\n');
     await cp(path.join(root, readme), path.join(stage, 'README.md'));

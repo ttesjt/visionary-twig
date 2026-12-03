@@ -6,7 +6,7 @@ validated readers on a server, in React or with another UI system.
 ## Install
 
 ```sh
-npm install @ttesjt/text-catalog react
+npm install @ttesjt/text-catalog @ttesjt/json-resources react
 ```
 
 The package is ESM and follows the Node and React version requirements in its
@@ -80,6 +80,7 @@ can construct a `TextResource` directly. Pure and Node entries do not import Rea
 
 ```ts
 import { textResourcesDefinition } from '@ttesjt/text-catalog/resource/node';
+import { prepareData, checkPrepared } from '@ttesjt/json-resources/node';
 
 const definition = textResourcesDefinition({
   version: 1,
@@ -89,6 +90,8 @@ const definition = textResourcesDefinition({
   locales: ['en', 'zh'],
   namespaces: ['main'],
 });
+await prepareData(process.cwd(), definition, 'auto');
+await checkPrepared(process.cwd(), definition);
 ```
 
 The returned definition accepts an asynchronous input reader through
@@ -128,8 +131,10 @@ This package exports the definition rather than a filesystem CLI or that engine.
   Its `getResolved(namespace, { text })` resolves those references through a
   supplied reader while preserving the raw Content snapshot.
 
-The package includes its required preparation implementation internally. It has
-no private workspace-package dependency and does not require a template checkout.
+The package declares `@ttesjt/json-resources` as a regular dependency. Its public
+Node preparation engine can execute the text definition, including transactions,
+rollback and freshness checks. Both packages can be installed independently of a
+template checkout.
 
 ## License
 

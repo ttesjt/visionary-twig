@@ -6,7 +6,7 @@ import {
   checkDeclarations,
   runVerification,
 } from './releases/lib/verification.mjs';
-import { JSON_PACKAGE_DIRECTORY } from './releases/json-resources/build.mjs';
+import { JSON_PACKAGE_DIRECTORY } from './releases/lib/identities.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const COMPATIBLE_TEXT_VERSION = '0.1.0';
