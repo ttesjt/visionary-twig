@@ -122,12 +122,6 @@ importers:
       '@frontend/app-config':
         specifier: workspace:*
         version: link:packages/shared/app-config
-      '@frontend/json-resources':
-        specifier: workspace:*
-        version: link:packages/shared/json-resources
-      '@frontend/text-catalog':
-        specifier: workspace:*
-        version: link:packages/shared/text-catalog
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.64.1

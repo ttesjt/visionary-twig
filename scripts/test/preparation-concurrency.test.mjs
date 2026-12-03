@@ -15,8 +15,8 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { appConfigDefinition } from '@frontend/app-config/node';
-import { textResourcesDefinition } from '@frontend/text-catalog/resource/node';
-import { commitPrepared, resolvePrepared } from '@frontend/json-resources/node';
+import { textResourcesDefinition } from '@ttesjt/text-catalog/resource/node';
+import { commitPrepared, resolvePrepared } from '@ttesjt/json-resources/node';
 
 const sourceRoot = path.resolve(import.meta.dirname, '../..');
 const CONCURRENT_PREPARATION_TIMEOUT_MS = 30_000;

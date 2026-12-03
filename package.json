@@ -70,8 +70,6 @@
     "vite": "catalog:",
     "vitest": "catalog:",
     "yaml": "catalog:",
-    "@frontend/text-catalog": "workspace:*",
-    "@frontend/json-resources": "workspace:*",
     "@frontend/app-config": "workspace:*",
     "zod": "catalog:",
     "@ttesjt/text-catalog": "0.1.1",

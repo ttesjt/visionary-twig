@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { textResourcesDefinition } from '@frontend/text-catalog/resource/node';
+import { textResourcesDefinition } from '@ttesjt/text-catalog/resource/node';
 import { prepareAppConfig, appConfigDefinition } from '@frontend/app-config/node';
 import {
   commitPrepared,
@@ -11,7 +11,7 @@ import {
   resolvePrepared,
   readPreparedSource,
   checkPrepared,
-} from '@frontend/json-resources/node';
+} from '@ttesjt/json-resources/node';
 import { prepareInputs } from '../workspace/inputs.mjs';
 const root = path.resolve(import.meta.dirname, '../..');
 function fixture(context) {
