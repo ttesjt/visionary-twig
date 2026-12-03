@@ -1,4 +1,4 @@
-import type { TextResourceConfiguration } from '@frontend/text-catalog/resource/node';
+import type { TextResourceConfiguration } from '@ttesjt/text-catalog/resource/node';
 import {
   TEXT_LOCALES,
   TEXT_CONTENT_VERSION,

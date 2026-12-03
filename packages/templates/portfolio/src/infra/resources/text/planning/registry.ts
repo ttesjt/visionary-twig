@@ -3,7 +3,7 @@ import {
   ownTextContracts,
   textContractSchema,
   textResourceManifestSchema,
-} from '@frontend/text-catalog/resource';
+} from '@ttesjt/text-catalog/resource';
 import type { ResourceDefinition } from '@frontend/resource-runtime';
 import generated from '../../../../../.generated/text/resources.json';
 import contracts from '../../../../../.generated/text/contracts.json';

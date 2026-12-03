@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { textResourceManifestSchema } from '@frontend/text-catalog/resource';
+import { textResourceManifestSchema } from '@ttesjt/text-catalog/resource';
 import { DEFAULT_RESOURCE_TIMEOUT_MS } from '@frontend/resource-runtime';
 const TITLE_EN = 'Ready to explore.';
 const TITLE_ZH = '准备好探索了。';

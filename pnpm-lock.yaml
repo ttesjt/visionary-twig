@@ -724,21 +724,21 @@ importers:
       '@frontend/event-tracking':
         specifier: workspace:*
         version: link:../../shared/event-tracking
-      '@frontend/json-resources':
-        specifier: workspace:*
-        version: link:../../shared/json-resources
       '@frontend/resource-runtime':
         specifier: workspace:*
         version: link:../../shared/resource-runtime
       '@frontend/styles':
         specifier: workspace:*
         version: link:../../shared/styles
-      '@frontend/text-catalog':
-        specifier: workspace:*
-        version: link:../../shared/text-catalog
       '@frontend/ui':
         specifier: workspace:*
         version: link:../../shared/ui
+      '@ttesjt/json-resources':
+        specifier: 0.1.0
+        version: 0.1.0
+      '@ttesjt/text-catalog':
+        specifier: 0.1.1
+        version: 0.1.1(react@19.3.1)
       next:
         specifier: 'catalog:'
         version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -809,9 +809,6 @@ importers:
       '@frontend/event-tracking':
         specifier: workspace:*
         version: link:../../shared/event-tracking
-      '@frontend/json-resources':
-        specifier: workspace:*
-        version: link:../../shared/json-resources
       '@frontend/portfolio':
         specifier: workspace:*
         version: link:../../site/portfolio
@@ -824,15 +821,18 @@ importers:
       '@frontend/styles':
         specifier: workspace:*
         version: link:../../shared/styles
-      '@frontend/text-catalog':
-        specifier: workspace:*
-        version: link:../../shared/text-catalog
       '@frontend/ui':
         specifier: workspace:*
         version: link:../../shared/ui
       '@frontend/ui-document':
         specifier: workspace:*
         version: link:../../shared/ui-document
+      '@ttesjt/json-resources':
+        specifier: 0.1.0
+        version: 0.1.0
+      '@ttesjt/text-catalog':
+        specifier: 0.1.1
+        version: 0.1.1(react@19.3.1)
       next:
         specifier: 'catalog:'
         version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -897,9 +897,6 @@ importers:
       '@frontend/event-tracking':
         specifier: workspace:*
         version: link:../../shared/event-tracking
-      '@frontend/json-resources':
-        specifier: workspace:*
-        version: link:../../shared/json-resources
       '@frontend/puck-adapter':
         specifier: workspace:*
         version: link:../../shared/puck-adapter
@@ -912,15 +909,18 @@ importers:
       '@frontend/styles':
         specifier: workspace:*
         version: link:../../shared/styles
-      '@frontend/text-catalog':
-        specifier: workspace:*
-        version: link:../../shared/text-catalog
       '@frontend/ui':
         specifier: workspace:*
         version: link:../../shared/ui
       '@frontend/ui-document':
         specifier: workspace:*
         version: link:../../shared/ui-document
+      '@ttesjt/json-resources':
+        specifier: 0.1.0
+        version: 0.1.0
+      '@ttesjt/text-catalog':
+        specifier: 0.1.1
+        version: 0.1.1(react@19.3.1)
       next:
         specifier: 'catalog:'
         version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

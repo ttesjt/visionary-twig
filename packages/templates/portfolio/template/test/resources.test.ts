@@ -7,9 +7,9 @@ const PROJECT_FILE_PAGE = {
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
-import { JsonResource } from '@frontend/json-resources/resource';
-import { textResourcesDefinition } from '@frontend/text-catalog/resource/node';
-import { jsonResourcesDefinition } from '@frontend/json-resources/resource/node';
+import { JsonResource } from '@ttesjt/json-resources/resource';
+import { textResourcesDefinition } from '@ttesjt/text-catalog/resource/node';
+import { jsonResourcesDefinition } from '@ttesjt/json-resources/resource/node';
 import configuration from '../../content-resources.config.ts';
 import textConfiguration from '../../text-resources.config.ts';
 import { TEXT_NAMESPACES } from '../../src/site/text';

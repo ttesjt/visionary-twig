@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useLayoutEffect, useId, useCallback } from 'react';
 import type { PreparedResources, ResourcePlan } from '@frontend/resource-runtime';
-import type { TextReadView, TextResource } from '@frontend/text-catalog/resource';
+import type { TextReadView, TextResource } from '@ttesjt/text-catalog/resource';
 import type { ResourceScopeDefinition } from '../../../../site/resource-scopes';
 import { isTextNamespace, textLocale, type TextNamespaces } from '../planning/registry';
 import { textScopePlan, textNamespacePlan } from '../planning/plans';

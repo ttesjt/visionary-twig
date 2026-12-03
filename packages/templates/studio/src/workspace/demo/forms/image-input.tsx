@@ -1,6 +1,6 @@
 'use client';
 import { useId } from 'react';
-import { formatText } from '@frontend/text-catalog';
+import { formatText } from '@ttesjt/text-catalog';
 import { useStudioText } from '../../../text/use-studio-text';
 import { DEMO_IMAGE_URL_MAX_LENGTH } from '../demo-record';
 import {

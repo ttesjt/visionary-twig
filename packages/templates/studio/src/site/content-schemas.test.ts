@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, it } from 'vitest';
-import { jsonResourcesDefinition } from '@frontend/json-resources/resource/node';
+import { jsonResourcesDefinition } from '@ttesjt/json-resources/resource/node';
 import configuration from '../../content-resources.config';
 import defaults from '../../content/default/data/base.json';
 import { DEMO_TITLE_MAX_LENGTH, DEMO_SUMMARY_MAX_LENGTH } from '../workspace/demo/demo-record';

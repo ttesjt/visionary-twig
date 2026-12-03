@@ -1,4 +1,4 @@
-import type { JsonResourcesConfiguration } from '@frontend/json-resources/resource/node';
+import type { JsonResourcesConfiguration } from '@ttesjt/json-resources/resource/node';
 import { contentSchemas } from './src/site/content-schemas.ts';
 export default {
   version: 1,
