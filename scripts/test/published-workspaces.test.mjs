@@ -99,6 +99,17 @@ test('only the published directory permits public identities, with complete rele
   assert.match(f.check().join('\n'), /published sources require/u);
 });
 
+test('registry consumption does not validate exports against a different local source version', (context) => {
+  const f = fixture(context);
+  f.write(
+    'packages/shared/library/src/index.ts',
+    "export { value } from '@vendor/tool/registry-entry';"
+  );
+  // Like other external dependencies, installed exports are checked by types/build,
+  // rather than substituting the development workspace's export map.
+  assert.deepEqual(f.check(), []);
+});
+
 test('published tools retain shared dependency restrictions across every manifest group', (context) => {
   for (const group of [
     'dependencies',
@@ -162,6 +173,15 @@ test('built checks reject local lock resolutions and installed links back to pub
   };
   f.write('pnpm-lock.yaml', stringify(lock));
   assert.equal(check(), '');
+  f.write('packages/shared/library/node_modules/@vendor/tool/package.json', {
+    name: '@vendor/unrelated',
+    version: '0.1.0',
+  });
+  assert.match(check(), /declared registry version/u);
+  f.write('packages/shared/library/node_modules/@vendor/tool/package.json', {
+    name: '@vendor/tool',
+    version: '0.1.0',
+  });
   lock.importers['packages/shared/library'].dependencies['@vendor/tool'].version =
     'link:../published/tool';
   f.write('pnpm-lock.yaml', stringify(lock));

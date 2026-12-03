@@ -51,7 +51,7 @@ function verifyArtifact(root, name) {
   const lock = parse(readFileSync(path.join(root, 'pnpm-lock.yaml'), 'utf8'));
   assert.deepEqual(Object.keys(lock.importers).sort(), ['.', starter]);
   const frontendDependency =
-    /^(?:react|react-dom|next|playwright|jsdom|happy-dom|eslint-config-next)@|^@(?:playwright|puckeditor|testing-library|next)\//u;
+    /^(?:react|react-dom|next|playwright|jsdom|happy-dom|eslint-config-next)@|^@(?:playwright|puckeditor|testing-library|next|ttesjt)\//u;
   assert.deepEqual(
     Object.keys(lock.packages).filter((key) => frontendDependency.test(key)),
     []

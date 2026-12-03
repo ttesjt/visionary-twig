@@ -129,6 +129,40 @@ test('Standard checks only changed workspaces across a multi-commit push', (t) =
   ]);
 });
 
+test('Standard checks nested published sources without substituting them for registry dependencies', (t) => {
+  const f = fixture(t);
+  const published = 'packages/shared/published/catalog';
+  f.write(published + '/package.json', {
+    name: '@tools/catalog',
+    scripts: { lint: 'fixture', test: 'fixture', build: 'fixture' },
+  });
+  f.write(published + '/src/index.ts', 'export const value = 1;');
+  f.write(CONSUMER + '/package.json', {
+    name: '@fixture/consumer',
+    scripts: { lint: 'fixture', test: 'fixture', build: 'fixture' },
+    dependencies: { '@tools/catalog': '0.1.0' },
+  });
+  f.commit('Add a public source and a registry consumer');
+  f.write(published + '/src/index.ts', 'export const value = 2;');
+  f.commit('Change the public source');
+  const source = f.run('HEAD^');
+  assert.equal(source.status, 0, source.stderr);
+  assert.deepEqual(source.calls, [
+    call('build', published),
+    call('lint', published),
+    call('test', published),
+  ]);
+  f.write(CONSUMER + '/src/example.ts', 'export const value = 2;');
+  f.commit('Change the registry consumer');
+  const consumer = f.run('HEAD^');
+  assert.equal(consumer.status, 0, consumer.stderr);
+  assert.deepEqual(consumer.calls, [
+    call('build', CONSUMER),
+    call('lint', CONSUMER),
+    call('test', CONSUMER),
+  ]);
+});
+
 test('Standard excludes base-branch changes from the PR merge result', (t) => {
   const f = fixture(t);
   f.git('switch', '-qc', 'proposal');

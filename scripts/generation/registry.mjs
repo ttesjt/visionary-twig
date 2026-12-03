@@ -1,8 +1,8 @@
 import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { PUBLIC_NPM_REGISTRY as PUBLIC_REGISTRY } from '../lib/package-registry.mjs';
 
 const PUBLIC_SCOPE_REGISTRY = '@ttesjt:registry';
-const PUBLIC_REGISTRY = 'https://registry.npmjs.org/';
 
 /** Preserve target configuration; never silently redirect an existing scope. */
 export function ensureResourceRegistry(root) {

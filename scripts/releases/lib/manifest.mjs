@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
-
-export const PUBLIC_REGISTRY = 'https://registry.npmjs.org/';
+export { PUBLIC_NPM_REGISTRY as PUBLIC_REGISTRY } from '../../lib/package-registry.mjs';
+import { PUBLIC_NPM_REGISTRY as PUBLIC_REGISTRY } from '../../lib/package-registry.mjs';
 
 export function readReleaseConfiguration(
   root,

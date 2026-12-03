@@ -31,6 +31,7 @@
     "scripts/lib/module-targets.mjs",
     "scripts/lib/package-policy.mjs",
     "scripts/lib/published-workspaces.mjs",
+    "scripts/lib/package-registry.mjs",
     "scripts/lib/workspace-policy.mjs",
     "scripts/list-apps.mjs",
     "scripts/prepare-app.mjs",
@@ -95,6 +96,7 @@
     "scaffolds/monorepo/docs/README.md": "docs/README.md"
   },
   "configurations": {
+    "scaffolds/monorepo/.npmrc": ".npmrc",
     "scaffolds/LICENSE-MIT-0": "LICENSE",
     "scaffolds/monorepo/eslint.config.js": "eslint.config.js",
     "scaffolds/monorepo/apps/README.md": "apps/README.md",

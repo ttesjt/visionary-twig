@@ -56,6 +56,7 @@
     "@frontend/app-config": "workspace:*",
     "zod": "catalog:",
     "@ttesjt/text-catalog": "0.1.1",
-    "@ttesjt/json-resources": "0.1.0"
+    "@ttesjt/json-resources": "0.1.0",
+    "yaml": "catalog:"
   }
 }
