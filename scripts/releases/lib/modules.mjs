@@ -45,7 +45,13 @@ function declarationFile(file) {
 }
 
 /** Copies the reachable compiled graph, sharing embedded modules across all public entries. */
-export function emitReleaseModules(destination, owners, entrypoints, externalDependencies) {
+export function emitReleaseModules(
+  destination,
+  owners,
+  entrypoints,
+  externalDependencies,
+  externalAliases = {}
+) {
   const pending = [...entrypoints];
   const written = new Set();
   function ownerFor(file) {
@@ -66,7 +72,13 @@ export function emitReleaseModules(destination, owners, entrypoints, externalDep
     const source = readFileSync(file, 'utf8');
     const replacements = [];
     for (const reference of moduleSpecifiers(file, source)) {
-      const specifier = reference.value;
+      const original = reference.value;
+      const packageName = original.startsWith('@')
+        ? original.split('/').slice(0, 2).join('/')
+        : original.split('/')[0];
+      const alias = externalAliases[packageName];
+      const specifier = alias ? alias + original.slice(packageName.length) : original;
+      if (alias) replacements.push({ ...reference, value: specifier });
       const embedded = owners.find(
         (owner) => specifier === owner.name || specifier.startsWith(owner.name + '/')
       );

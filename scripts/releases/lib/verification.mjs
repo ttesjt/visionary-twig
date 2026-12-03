@@ -11,7 +11,7 @@ export function runVerification(command, args, cwd) {
   if (result.status !== 0) throw new Error('Release verification failed: ' + command);
 }
 
-export async function checkBrowserGraph(directory, entry, allowedDependencies) {
+export async function checkBrowserGraph(directory, entry, allowedEntries) {
   const pending = [path.join(directory, entry)];
   const checked = new Set();
   while (pending.length) {
@@ -20,13 +20,8 @@ export async function checkBrowserGraph(directory, entry, allowedDependencies) {
     checked.add(file);
     for (const { value } of moduleSpecifiers(file, await readFile(file, 'utf8'))) {
       if (value.startsWith('.')) pending.push(path.resolve(path.dirname(file), value));
-      else {
-        const name = value.startsWith('@')
-          ? value.split('/').slice(0, 2).join('/')
-          : value.split('/')[0];
-        if (!allowedDependencies.has(name))
-          throw new Error('Unexpected browser dependency: ' + value);
-      }
+      else if (!allowedEntries.has(value))
+        throw new Error('Unexpected browser dependency: ' + value);
     }
   }
 }

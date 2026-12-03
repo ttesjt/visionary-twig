@@ -4,7 +4,12 @@ import { parse } from 'yaml';
 
 export const PUBLIC_REGISTRY = 'https://registry.npmjs.org/';
 
-export function readReleaseConfiguration(root, directory, embeddedDirectories = []) {
+export function readReleaseConfiguration(
+  root,
+  directory,
+  embeddedDirectories = [],
+  dependencyMappings = {}
+) {
   const read = (file) => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
   const source = read(directory + '/package.json');
   const embedded = embeddedDirectories.map((entry) => read(entry + '/package.json'));
@@ -18,10 +23,12 @@ export function readReleaseConfiguration(root, directory, embeddedDirectories = 
   const resolveVersions = (dependencies = {}) =>
     Object.fromEntries(
       Object.entries(dependencies).map(([name, version]) => {
-        const resolved = version === 'catalog:' ? workspace.catalog?.[name] : version;
+        const mapped = dependencyMappings[name];
+        const resolved =
+          mapped?.version ?? (version === 'catalog:' ? workspace.catalog?.[name] : version);
         if (typeof resolved !== 'string' || /^(?:workspace|catalog|link|file):/u.test(resolved))
           throw new Error('Release requires a public dependency version: ' + name);
-        return [name, resolved];
+        return [mapped?.name ?? name, resolved];
       })
     );
   const dependencies = Object.assign(

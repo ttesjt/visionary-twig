@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { readReleaseConfiguration } from '../releases/lib/manifest.mjs';
-import { JSON_PACKAGE_DIRECTORY } from '../releases/json-resources/build.mjs';
+import { JSON_PACKAGE_DIRECTORY } from '../releases/lib/identities.mjs';
 
 test('JSON Resources publishes all four entries with public dependencies and MIT metadata', () => {
   const root = path.resolve(import.meta.dirname, '../..');

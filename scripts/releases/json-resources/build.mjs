@@ -1,6 +1,5 @@
 import { buildRelease } from '../lib/build.mjs';
-
-export const JSON_PACKAGE_DIRECTORY = 'packages/shared/json-resources';
+import { JSON_PACKAGE_DIRECTORY } from '../lib/identities.mjs';
 
 export function buildJsonResourcesRelease(root, destination) {
   return buildRelease(root, destination, {

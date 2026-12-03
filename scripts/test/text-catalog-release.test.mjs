@@ -16,9 +16,44 @@ test('release dependencies and all five entry identities are independent of work
   assert.equal(manifest.license, 'MIT');
   assert.deepEqual(manifest.exports, source.exports);
   assert.equal(Object.keys(manifest.exports).length, 5);
-  assert.deepEqual(Object.keys(manifest.dependencies), ['zod']);
+  assert.deepEqual(Object.keys(manifest.dependencies), ['zod', '@ttesjt/json-resources']);
+  assert.equal(manifest.dependencies['@ttesjt/json-resources'], '0.1.0');
   assert.ok(manifest.peerDependencies.react);
   assert.doesNotMatch(JSON.stringify(manifest), /workspace:|catalog:|@frontend\//u);
+});
+
+test('external package aliases rewrite JavaScript and declaration references without embedding', (context) => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'text-release-external-'));
+  context.after(() => rmSync(directory, { recursive: true, force: true }));
+  const dist = path.join(directory, 'source/dist');
+  mkdirSync(dist, { recursive: true });
+  writeFileSync(path.join(dist, 'index.js'), "export { prepareData } from '@private/json/node';\n");
+  writeFileSync(
+    path.join(dist, 'index.d.ts'),
+    "export type D = import('@private/json/node').PreparedDefinition;\n"
+  );
+  const destination = path.join(directory, 'output');
+  emitReleaseModules(
+    destination,
+    [
+      {
+        name: '@private/text',
+        directory: path.dirname(dist),
+        dist,
+        output: 'dist',
+        exports: {},
+      },
+    ],
+    [path.join(dist, 'index.js'), path.join(dist, 'index.d.ts')],
+    new Set(['@ttesjt/json-resources']),
+    { '@private/json': '@ttesjt/json-resources' }
+  );
+  for (const file of ['index.js', 'index.d.ts']) {
+    const source = readFileSync(path.join(destination, 'dist', file), 'utf8');
+    assert.match(source, /@ttesjt\/json-resources\/node/u);
+    assert.doesNotMatch(source, /@private/u);
+  }
+  assert.equal(existsSync(path.join(destination, 'dist/internal')), false);
 });
 
 test('module relocation recognizes declaration imports, ESM exports and client directives', () => {
