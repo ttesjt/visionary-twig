@@ -22,7 +22,7 @@ export function assertSafeData(value: unknown): void {
         throw new Error('Prepared JSON requires plain objects.');
       if (dictionary(item))
         for (const [key, child] of Object.entries(item)) {
-          if (FORBIDDEN_KEYS.has(key)) throw new Error('Forbidden prepared-data key: ' + key);
+          if (FORBIDDEN_KEYS.has(key)) throw new Error('Forbidden json-resources key: ' + key);
           visit(child);
         }
     }

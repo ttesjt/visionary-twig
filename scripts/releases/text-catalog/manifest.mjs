@@ -3,7 +3,7 @@ import path from 'node:path';
 import { parse } from 'yaml';
 
 export const TEXT_PACKAGE_DIRECTORY = 'packages/shared/text-catalog';
-export const EMBEDDED_PACKAGE_DIRECTORY = 'packages/shared/prepared-data';
+export const EMBEDDED_PACKAGE_DIRECTORY = 'packages/shared/json-resources';
 export const PUBLIC_REGISTRY = 'https://registry.npmjs.org/';
 
 export function readReleaseConfiguration(root) {

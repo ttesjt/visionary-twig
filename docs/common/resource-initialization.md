@@ -7,16 +7,16 @@ implementation is production code; plain-next is an independent example host.
 
 ## Ownership and public entries
 
-| Entry                                 | Responsibility                                                                                       |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| @frontend/resource-runtime            | Pure resource definitions, identity, planning, validation, snapshots and injected-reader preparation |
-| @frontend/resource-runtime/http       | Standard fetch reader with byte limits; no application endpoint                                      |
-| @frontend/resource-runtime/react      | Scoped SWR cache, atomic ResourceBoundary and controlled navigation preparation                      |
-| @frontend/text-catalog/resource       | Generated flat contracts, TextResource and immutable locale-bound views; no I/O                      |
-| @frontend/prepared-data/resource      | Pure schema-inferred JsonResource and immutable scoped Config/Content readers                        |
-| @frontend/prepared-data/resource/node | Node namespace preparation using existing default/custom/generated transactions                      |
-| @frontend/text-catalog/resource/react | Thin typed TextProvider/useText factory; no loading                                                  |
-| Host integrations                     | Locale/route selection, actual resource declarations, readers, errors, UI and deployment             |
+| Entry                                  | Responsibility                                                                                       |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| @frontend/resource-runtime             | Pure resource definitions, identity, planning, validation, snapshots and injected-reader preparation |
+| @frontend/resource-runtime/http        | Standard fetch reader with byte limits; no application endpoint                                      |
+| @frontend/resource-runtime/react       | Scoped SWR cache, atomic ResourceBoundary and controlled navigation preparation                      |
+| @frontend/text-catalog/resource        | Generated flat contracts, TextResource and immutable locale-bound views; no I/O                      |
+| @frontend/json-resources/resource      | Pure schema-inferred JsonResource and immutable scoped Config/Content readers                        |
+| @frontend/json-resources/resource/node | Node namespace preparation using existing default/custom/generated transactions                      |
+| @frontend/text-catalog/resource/react  | Thin typed TextProvider/useText factory; no loading                                                  |
+| Host integrations                      | Locale/route selection, actual resource declarations, readers, errors, UI and deployment             |
 
 Text preparation uses `workspaceTextResources`, `text-resources.config.ts` and
 `@frontend/text-catalog/resource/node`. AppConfig and business content have
@@ -275,7 +275,7 @@ Namespace hosts declare workspaceTextResources, text-resources.config.ts and the
 @frontend/text-catalog/resource/node preparation entry. Defaults are
 content/default/text/<locale>/<namespace>.json; optional overrides are ignored
 .local/content/text/<locale>/<namespace>.json. Explicit app:prepare/text:prepare
-uses the existing prepared-data transaction, safe merge and auto/default/custom
+uses the existing json-resources transaction, safe merge and auto/default/custom
 source policy. Strict custom requires all declared files. Invalid defaults,
 overrides, unknown keys and interpolation variables reject without replacing
 previous valid output. Existing .local files are never rewritten.
@@ -410,7 +410,7 @@ mapping before migration instead of rewriting or silently ignoring private sourc
 ## Structured Config and Content
 
 Config and Content follow the same [Provider ownership rules](#resource-scope-composition) as Text.
-JsonResource from @frontend/prepared-data/resource validates, owns and
+JsonResource from @frontend/json-resources/resource validates, owns and
 freezes schema-derived values. createView(parent?) adds disjoint namespaces; get
 returns deeply readonly output, has checks a prepared namespace/version. There
 are no business setters. Schema parsing must return safe finite JSON.
@@ -469,7 +469,7 @@ schema describes the resulting artifact. Only preparation uses sourceSchema.
 Runtime definitions and JsonResource call validateJsonArtifact with the artifact
 schema. Repeated load/create/restore/SSR/HTTP validation must preserve JSON values,
 not apply transformations again. Validation rejects changes to a prepared value.
-See the [prepared-data contract](../../packages/shared/prepared-data/README.md#source-conversion-and-artifact-validation).
+See the [json-resources contract](../../packages/shared/json-resources/README.md#source-conversion-and-artifact-validation).
 
 Source workspace policy checks declarations and lifecycle commands without
 executing application TypeScript. It does not assume config/default/app.json or a

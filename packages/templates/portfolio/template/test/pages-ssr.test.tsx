@@ -5,7 +5,7 @@ const PROJECT_FILE_PAGE = {
   filename: 'field-notes.json',
 } as const;
 import { renderToStaticMarkup } from 'react-dom/server';
-import { JsonResource } from '@frontend/prepared-data/resource';
+import { JsonResource } from '@frontend/json-resources/resource';
 import { prepareResourcePlan } from '@frontend/resource-runtime';
 import { expect, it, vi } from 'vitest';
 import { ResourceLayout } from '../../src/infra/resources/client';

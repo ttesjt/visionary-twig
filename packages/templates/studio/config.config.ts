@@ -1,4 +1,4 @@
-import type { JsonResourcesConfiguration } from '@frontend/prepared-data/resource/node';
+import type { JsonResourcesConfiguration } from '@frontend/json-resources/resource/node';
 import { configSchemas } from './src/site/config-schema.ts';
 export default {
   version: 1,

@@ -26,7 +26,7 @@ export async function prepareInputs(apps, { kind = 'app', check = false, source 
     readPreparedSource,
     preparedSourceSchema,
     DEFAULT_PREPARED_SOURCE,
-  } = await import('@frontend/prepared-data/node');
+  } = await import('@frontend/json-resources/node');
   const requested = source === undefined ? undefined : preparedSourceSchema.parse(source);
   const plans = [];
   for (const app of targets) {
@@ -47,7 +47,7 @@ export async function prepareInputs(apps, { kind = 'app', check = false, source 
       definitions.config = appConfigDefinition(await load('config.config.ts'));
     }
     if (existsSync(path.join(app.directory, 'content-resources.config.ts'))) {
-      const { jsonResourcesDefinition } = await import('@frontend/prepared-data/resource/node');
+      const { jsonResourcesDefinition } = await import('@frontend/json-resources/resource/node');
       definitions.content = jsonResourcesDefinition({
         ...(await load('content-resources.config.ts')),
         kind: 'content',

@@ -34,7 +34,7 @@ all declared files. Legacy runtime reads fixed generated imports; namespace Text
 ## Dependency and lifetime
 
 ```text
-prepared-data (pure merge; /node filesystem transaction and checks)
+json-resources (pure merge; /node filesystem transaction and checks)
     ↑                    ↑
 text-catalog          app-config
 pure /node /react     pure /node /react

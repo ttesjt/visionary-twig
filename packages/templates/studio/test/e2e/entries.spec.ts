@@ -10,7 +10,7 @@ test('schema stays pure and public server rendering excludes editor/client entry
   const schemaEntries = [
     '@frontend/content-blocks/schema',
     '@frontend/text-catalog',
-    '@frontend/prepared-data',
+    '@frontend/json-resources',
     '@frontend/ui/layout-options',
     '@frontend/ui-document',
     '@frontend/ui-document/inspection',

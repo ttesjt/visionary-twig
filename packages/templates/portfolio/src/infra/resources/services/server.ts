@@ -10,7 +10,7 @@ import { splitScopeSnapshot, type ScopeSnapshots } from '../planning/snapshots';
 import type { ResourceKind } from '../constants/kinds';
 import type { ResourceScopeDefinition } from '../../../site/resource-scopes';
 import { configSchemas, contentSchemas } from '../json/registry';
-import type { JsonReadView, JsonSchemas } from '@frontend/prepared-data/resource';
+import type { JsonReadView, JsonSchemas } from '@frontend/json-resources/resource';
 import { createPreparedJsonResource } from '@frontend/resource-runtime/json';
 import { createContentReader, type ContentReadView } from '../json/content-reader';
 // Primitive cache keys deduplicate Layout/Page/metadata reads within this server request.

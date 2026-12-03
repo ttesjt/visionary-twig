@@ -15,7 +15,7 @@ npm pack ./.cache/releases/text-catalog --pack-destination .cache/releases
 ```
 
 The output directory must be new. Compilation uses the existing Text Catalog and
-prepared-data sources. The release emitter copies their reachable JavaScript and
+json-resources sources. The release emitter copies their reachable JavaScript and
 declarations, relocates internal imports and omits source maps pointing back into
 the monorepo. It keeps the same public entries, pure/Node/client separation and
 React client directive. Dependencies and peers resolve from the source version

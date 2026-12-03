@@ -113,7 +113,7 @@ try {
   );
   run(
     process.execPath,
-    ['engine.mjs', path.join(root, 'packages/shared/prepared-data/dist/node.js')],
+    ['engine.mjs', path.join(root, 'packages/shared/json-resources/dist/node.js')],
     destination
   );
   console.log('Independent Text Catalog verification passed at ' + destination);
