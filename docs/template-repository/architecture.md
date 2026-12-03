@@ -4,7 +4,7 @@
 
 This repository maintains neutral framework capabilities, reusable site/adapters,
 application templates and generation tools. There are no consuming apps here.
-The two Next.js starters are live source workspaces with their own identities and
+The maintained Next.js starters are live source workspaces with their own identities and
 ports; node-library is an inactive scaffold. Templates are not runtime dependencies.
 
 The generator creates an external monorepo with all neutral shared capabilities.
