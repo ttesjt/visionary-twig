@@ -15,6 +15,8 @@ export function readAvailablePackages(root, scope) {
     const parent = path.join(root, 'packages', layer);
     if (!existsSync(parent)) continue;
     for (const directory of readdirSync(parent, { withFileTypes: true })) {
+      // Public package sources are maintained here, but consumers install their npm versions.
+      if (layer === 'shared' && directory.name === 'published') continue;
       const source = path.join(parent, directory.name);
       if (directory.isSymbolicLink()) throw new Error('Source symlinks are unsupported: ' + source);
       if (!directory.isDirectory() || !existsSync(path.join(source, 'package.json'))) continue;

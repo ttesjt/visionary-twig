@@ -1,13 +1,16 @@
 # Publishing resource packages
 
 This guide serves source maintainers publishing the standalone JSON and Text
-resource packages. Source workspaces keep their normal private identities, while
-each `release.json` owns the public name and version.
+resource packages. Published sources live under `packages/shared/published/` with their public npm
+identities. Each `release.json` declares the artifact name and version; keep it
+aligned with its source manifest. These sources participate in validation but
+never ship in clones. Repository and generated consumers install fixed npm
+versions, including when same-name sources exist in this workspace.
 
-| Package                  | Source                           | Build command            | Verification command            |
-| ------------------------ | -------------------------------- | ------------------------ | ------------------------------- |
-| `@ttesjt/json-resources` | `packages/shared/json-resources` | `release:json-resources` | `verify:release:json-resources` |
-| `@ttesjt/text-catalog`   | `packages/shared/text-catalog`   | `release:text-catalog`   | `verify:release:text-catalog`   |
+| Package                  | Source                                     | Build command            | Verification command            |
+| ------------------------ | ------------------------------------------ | ------------------------ | ------------------------------- |
+| `@ttesjt/json-resources` | `packages/shared/published/json-resources` | `release:json-resources` | `verify:release:json-resources` |
+| `@ttesjt/text-catalog`   | `packages/shared/published/text-catalog`   | `release:text-catalog`   | `verify:release:text-catalog`   |
 
 ## Build and inspect
 
@@ -50,8 +53,8 @@ adds interruption/rollback and the remaining policy regressions.
 
 Text verification covers its runtime, React Context, Content references and
 preparation definitions using the public JSON Resources engine. Text Catalog
-declares an exact public JSON Resources version, and the emitter rewrites source
-workspace imports to public runtime/type imports without embedding the dependency.
+declares an exact public JSON Resources version, without embedding that dependency. Source and published consumers use the same
+public runtime/type imports.
 Follow the same flow with the Text commands and archive.
 Both verification flows use the selected output directory and project-scoped
 registry configuration, preserving the developer's global scope routing.

@@ -8,8 +8,8 @@
 - `/resource/react` provides a typed Context factory for publishing a reader.
 
 The host declares locales, namespaces, and tracked dictionaries. See
-[Text](../../../docs/common/text-catalog.md) and
-[resource initialization](../../../docs/common/resource-initialization.md) for
+[Text](../../../../docs/common/text-catalog.md) and
+[resource initialization](../../../../docs/common/resource-initialization.md) for
 host setup and executable examples.
 
 ## Flat namespace resources
@@ -135,7 +135,7 @@ input. Runtime validation rejects false markers before installation.
 The generator/host checks missing, modified, stale and extra outputs. HTTP exposes
 only registered dictionary files, never contracts, manifests, configs or local
 sources. Dictionary payloads stay outside client JS; key/identity metadata may be
-bundled. See [resource initialization](../../../docs/common/resource-initialization.md)
+bundled. See [resource initialization](../../../../docs/common/resource-initialization.md)
 and plain-next for SSR snapshots, CSR gating, language switching and deployment.
 
 ## Independent scopes and inherited readers

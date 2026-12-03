@@ -20,6 +20,8 @@ export function readReleaseConfiguration(
     !/^\d+\.\d+\.\d+$/u.test(release.version)
   )
     throw new Error('Invalid public release identity.');
+  if (source.name !== release.name || source.version !== release.version)
+    throw new Error('Source and release identities must match: ' + directory);
   const resolveVersions = (dependencies = {}) =>
     Object.fromEntries(
       Object.entries(dependencies).map(([name, version]) => {

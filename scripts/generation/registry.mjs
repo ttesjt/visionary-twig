@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const PUBLIC_SCOPE_REGISTRY = '@ttesjt:registry';
@@ -7,7 +7,9 @@ const PUBLIC_REGISTRY = 'https://registry.npmjs.org/';
 /** Preserve target configuration; never silently redirect an existing scope. */
 export function ensureResourceRegistry(root) {
   const file = path.join(root, '.npmrc');
-  const current = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  const entry = lstatSync(file, { throwIfNoEntry: false });
+  if (entry && !entry.isFile()) throw new Error('Target .npmrc must be a regular file.');
+  const current = entry ? readFileSync(file, 'utf8') : '';
   const configured = current.split(/\r?\n/u).flatMap((line) => {
     const match = line.match(/^\s*@ttesjt:registry\s*=\s*(.*?)\s*$/u);
     return match ? [match[1]] : [];

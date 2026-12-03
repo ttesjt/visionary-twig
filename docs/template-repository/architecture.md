@@ -18,6 +18,9 @@ and source Git history are excluded. See [generation](generation.md).
 ## Dependency layers
 
 - `packages/shared` owns neutral contracts, components, styles and mechanisms.
+- `packages/shared/published` maintains independently published tools. Their sources
+  obey shared dependency boundaries and stay out of clone delivery; consumers use
+  exact registry versions.
 - `packages/site` owns domain contracts, presentation, queries and styles using
   neutral interfaces. It never opens concrete provider connections.
 - `packages/adapters` implements concrete service/runtime ports. It never imports

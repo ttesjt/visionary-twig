@@ -11,7 +11,7 @@ Declare workspaceKind in each package.json. The source checker validates it befo
 | `next-app`      | `apps/*` or app templates                                       | Same code scripts plus start                                                                        |
 | `styles`        | `packages/shared/*`, `packages/site/*` or `packages/adapters/*` | format, format:check; declare CSS sideEffects                                                       |
 
-All workspaces are private ESM packages under the root package's scope. This repository uses @frontend; the checker derives this from the root name rather than hardcoding a personal scope. Add new kinds to scripts/lib/workspace-policy.mjs with rejection tests when another concrete application or library type is introduced.
+Ordinary workspaces are private ESM packages under the root package's scope. This repository uses @frontend; the checker derives this from the root name rather than hardcoding a personal scope. Add new kinds to scripts/lib/workspace-policy.mjs with rejection tests when another concrete application or library type is introduced.
 
 ## Source and tests
 
@@ -74,3 +74,21 @@ check coverage, repository paths/configuration and validation requirements. This
 document owns package/build formats.
 
 See [feature boundaries](../common/feature-boundaries.md) for declarations and cross-package shared capabilities. The resource guide describes the [template examples](../common/resource-initialization.md#feature-boundaries-in-the-resource-implementation).
+
+## Published tool sources
+
+`packages/shared/published/*` is an explicit source category with public scoped ESM
+identities, versions, licenses and public npm publishConfig. It obeys the shared
+layer and normal workspaceKind lifecycle. Root discovery, package builds, lint,
+types and tests include these nested workspaces. Ordinary packages cannot opt out
+of private/root-scope policy by adding manifest metadata.
+
+Consumers declare exact npm versions; neither workspace dependencies nor local
+links are allowed for these names. linkWorkspacePackages and preferWorkspacePackages
+are explicitly false. Built policy checks installed ownership, versions and locked
+registry integrity. Source feature/environment traversal does not substitute these
+registry imports with local source. Application dependency builds skip these sources;
+repository-wide validation still builds and tests them. Clone planning excludes the
+entire published directory, including bare delivery and dependency closure.
+
+Use the [release guide](resource-package-releases.md) for reproducible npm artifacts.

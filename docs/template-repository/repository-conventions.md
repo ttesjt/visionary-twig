@@ -18,7 +18,7 @@ This checkout chooses the following implementation of the monorepo standards:
 | Choice                         | Repository contract                                                                                           |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
 | Toolchain/install              | Node and exact pnpm policies in package.json; one root pnpm-lock.yaml; ordinary bootstrap is frozen           |
-| Internal dependencies          | workspace:* in the owning consumer manifest                                                                   |
+| Internal dependencies          | workspace:* in the owning consumer manifest; published tools use exact npm versions                           |
 | Aligned external versions      | catalog: with root pnpm-workspace.yaml ranges                                                                 |
 | Package format and consumption | Private ESM workspaces; libraries emit dist before hosts consume public entries                               |
 | Build/watch                    | Root runners prepare the selected dependency closure and watch library outputs before/during host development |
