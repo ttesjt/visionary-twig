@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { assertSafeData, freezePreparedData } from '@frontend/json-resources';
+import { assertSafeData, freezePreparedData } from '@ttesjt/json-resources';
 import { parseTextTemplate } from '../../catalog/template.js';
 import type { TextNamespaceContract } from './types.js';
 import { namespaceContractSchema } from './schema.js';

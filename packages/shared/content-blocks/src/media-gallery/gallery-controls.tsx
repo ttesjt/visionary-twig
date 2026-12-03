@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { formatText } from '@frontend/text-catalog';
+import { formatText } from '@ttesjt/text-catalog';
 import type { GalleryText } from '../media/media-text.schema.js';
 import { resolveGalleryText } from '../media/media-text.schema.js';
 import type { MediaGalleryData } from './media-gallery.schema.js';

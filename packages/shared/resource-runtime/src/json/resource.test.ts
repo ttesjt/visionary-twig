@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { validateJsonArtifact } from '@frontend/json-resources/resource';
+import { validateJsonArtifact } from '@ttesjt/json-resources/resource';
 import {
   createResourcePlan,
   prepareResourcePlan,

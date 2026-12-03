@@ -2,7 +2,7 @@ import {
   resolvePreparedJson,
   type PreparedInputReader,
   type PreparedSource,
-} from '@frontend/json-resources/node';
+} from '@ttesjt/json-resources/node';
 import {
   deriveTextContract,
   parseTextDictionary,

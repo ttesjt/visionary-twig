@@ -241,9 +241,9 @@ importers:
 
   packages/shared/app-config:
     dependencies:
-      '@frontend/json-resources':
-        specifier: workspace:*
-        version: link:../json-resources
+      '@ttesjt/json-resources':
+        specifier: 0.1.0
+        version: 0.1.0
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -269,12 +269,12 @@ importers:
 
   packages/shared/content-blocks:
     dependencies:
-      '@frontend/text-catalog':
-        specifier: workspace:*
-        version: link:../text-catalog
       '@frontend/ui':
         specifier: workspace:*
         version: link:../ui
+      '@ttesjt/text-catalog':
+        specifier: 0.1.1
+        version: 0.1.1(react@19.3.1)
       embla-carousel:
         specifier: 'catalog:'
         version: 8.6.0
@@ -429,9 +429,9 @@ importers:
 
   packages/shared/resource-runtime:
     dependencies:
-      '@frontend/json-resources':
-        specifier: workspace:*
-        version: link:../json-resources
+      '@ttesjt/json-resources':
+        specifier: 0.1.0
+        version: 0.1.0
       swr:
         specifier: 'catalog:'
         version: 2.5.1(react@19.3.1)
@@ -480,9 +480,9 @@ importers:
 
   packages/shared/text-catalog:
     dependencies:
-      '@frontend/json-resources':
-        specifier: workspace:*
-        version: link:../json-resources
+      '@ttesjt/json-resources':
+        specifier: 0.1.0
+        version: 0.1.0
       zod:
         specifier: 'catalog:'
         version: 4.6.7

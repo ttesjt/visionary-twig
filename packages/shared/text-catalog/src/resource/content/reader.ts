@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { JsonReadView, JsonSchemas } from '@frontend/json-resources/resource';
+import type { JsonReadView, JsonSchemas } from '@ttesjt/json-resources/resource';
 import { contentTextReferenceSchema } from './references.js';
 
 interface ContentTextLookup {

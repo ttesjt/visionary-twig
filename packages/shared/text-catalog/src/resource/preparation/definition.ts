@@ -3,7 +3,7 @@ import {
   preparedDataRevision,
   createServerImportMap,
   type PreparedDefinition,
-} from '@frontend/json-resources/node';
+} from '@ttesjt/json-resources/node';
 import { resolveLocaleDictionaries, type InheritedTextKeys } from './resolve-locales.js';
 import { textContractSchema } from '../contracts/schema.js';
 import { TEXT_CONTRACT_VERSION } from '../contracts/constants.js';

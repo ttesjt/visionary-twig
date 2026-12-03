@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useRef, useState, type KeyboardEvent, type ReactElement } from 'react';
-import { formatText } from '@frontend/text-catalog';
+import { formatText } from '@ttesjt/text-catalog';
 import { DEFAULT_MEDIA_FIT, DEFAULT_MEDIA_RATIO } from '../media/image.schema.js';
 import { resolveGalleryText } from '../media/media-text.schema.js';
 import { MediaViewer } from '../media-viewer/media-viewer.js';

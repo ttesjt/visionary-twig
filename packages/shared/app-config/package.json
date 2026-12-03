@@ -49,7 +49,7 @@
   },
   "dependencies": {
     "zod": "catalog:",
-    "@frontend/json-resources": "workspace:*"
+    "@ttesjt/json-resources": "0.1.0"
   },
   "peerDependencies": {
     "react": "catalog:"

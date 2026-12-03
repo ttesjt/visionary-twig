@@ -1,4 +1,4 @@
-import { jsonResourcesDefinition } from '@frontend/json-resources/resource/node';
+import { jsonResourcesDefinition } from '@ttesjt/json-resources/resource/node';
 import { z } from 'zod';
 import {
   prepareData,
@@ -6,7 +6,7 @@ import {
   checkPrepared,
   type PreparedSource,
   type PreparedDefinition,
-} from '@frontend/json-resources/node';
+} from '@ttesjt/json-resources/node';
 export const appConfigurationSchema = z.strictObject({
   version: z.number().int().positive(),
   schema: z.instanceof(z.ZodType),

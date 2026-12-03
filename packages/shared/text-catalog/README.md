@@ -1,4 +1,4 @@
-# @frontend/text-catalog
+# @ttesjt/text-catalog
 
 - The root entry provides locale validation, `formatText`, `textTemplateSchema`
   and option-label helpers for standalone UI components.
@@ -14,7 +14,7 @@ host setup and executable examples.
 
 ## Flat namespace resources
 
-`@frontend/text-catalog/resource` provides synchronous TextResource storage and
+`@ttesjt/text-catalog/resource` provides synchronous TextResource storage and
 immutable language-bound views, without I/O or React.
 
 Each namespace dictionary is flat: every value is a nonempty string. A key such
@@ -29,7 +29,7 @@ but cannot introduce an undeclared variable. Partial overrides inherit defaults.
 
 ```ts
 import contracts from './.generated/text/contracts.json';
-import { TextResource } from '@frontend/text-catalog/resource';
+import { TextResource } from '@ttesjt/text-catalog/resource';
 const resource = new TextResource(contracts.namespaces, [
   {
     locale: 'en',
@@ -78,7 +78,7 @@ subscription. Hosts may use another UI/state system with the same pure readers.
 ## Preparation and generated contracts
 
 ```ts
-import type { TextResourceConfiguration } from '@frontend/text-catalog/resource/node';
+import type { TextResourceConfiguration } from '@ttesjt/text-catalog/resource/node';
 export default {
   version: 1,
   contentVersion: 'v1',
@@ -186,7 +186,7 @@ dictionaries while generated applications use ordinary authored defaults.
 
 ## Text references in Content
 
-The pure `@frontend/text-catalog/resource/content` entry defines explicit
+The pure `@ttesjt/text-catalog/resource/content` entry defines explicit
 `{ $text: { namespace, key } }` references. `validateContentTextReferences`
 can be used as a Zod superRefine callback to check nested references during
 preparation without resolving them. `createContentReader(raw)` adds

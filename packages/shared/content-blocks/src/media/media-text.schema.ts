@@ -1,7 +1,7 @@
 import galleryDefaults from './text/gallery.json' with { type: 'json' };
 import viewerDefaults from './text/viewer.json' with { type: 'json' };
 import { z } from 'zod';
-import { textTemplateSchema } from '@frontend/text-catalog';
+import { textTemplateSchema } from '@ttesjt/text-catalog';
 import { meaningfulTextSchema } from '../shared/url.schema.js';
 
 export const galleryTextCatalogSchema = z.strictObject({
