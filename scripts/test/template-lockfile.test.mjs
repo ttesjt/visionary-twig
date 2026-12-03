@@ -13,7 +13,7 @@ test('renamed root workspace dependencies support the first frozen install in CI
   context.after(() => rmSync(root, { recursive: true, force: true }));
   const source = path.join(root, 'source'),
     destination = path.join(root, 'generated');
-  const directory = 'packages/shared/text-catalog';
+  const directory = 'packages/shared/helper';
   mkdirSync(source);
   mkdirSync(path.join(destination, directory), { recursive: true });
   writeFileSync(
@@ -25,7 +25,7 @@ test('renamed root workspace dependencies support the first frozen install in CI
       importers: {
         '.': {
           devDependencies: {
-            '@source/text-catalog': { specifier: 'workspace:*', version: 'link:' + directory },
+            '@source/helper': { specifier: 'workspace:*', version: 'link:' + directory },
             '@source/unused': { specifier: 'workspace:*', version: 'link:unused' },
           },
         },
@@ -38,22 +38,22 @@ test('renamed root workspace dependencies support the first frozen install in CI
     JSON.stringify({
       name: '@example/workspace',
       private: true,
-      devDependencies: { '@example/text-catalog': 'workspace:*' },
+      devDependencies: { '@example/helper': 'workspace:*' },
     })
   );
   writeFileSync(
     path.join(destination, directory, 'package.json'),
-    JSON.stringify({ name: '@example/text-catalog', version: '0.1.0', private: true })
+    JSON.stringify({ name: '@example/helper', version: '0.1.0', private: true })
   );
   writeFileSync(
     path.join(destination, 'pnpm-workspace.yaml'),
     stringify({ packages: ['packages/shared/*'] })
   );
   seedLockfile(source, destination, {
-    packages: [{ manifest: { name: '@source/text-catalog' }, destination: directory }],
+    packages: [{ manifest: { name: '@source/helper' }, destination: directory }],
     templates: [],
     mapping: {
-      packages: { '@source/text-catalog': '@example/text-catalog' },
+      packages: { '@source/helper': '@example/helper' },
       directories: { [directory]: directory },
     },
   });
@@ -61,7 +61,7 @@ test('renamed root workspace dependencies support the first frozen install in CI
   const before = readFileSync(filename, 'utf8');
   assert.equal(parse(before).catalogs, undefined, 'Removed catalogs must not survive generation.');
   assert.deepEqual(parse(before).importers['.'].devDependencies, {
-    '@example/text-catalog': { specifier: 'workspace:*', version: 'link:' + directory },
+    '@example/helper': { specifier: 'workspace:*', version: 'link:' + directory },
   });
   // No --no-frozen-lockfile: CI's default must work before any reconciliation.
   const [bin, args] = pnpmCommand(['install', '--offline', '--ignore-scripts']);

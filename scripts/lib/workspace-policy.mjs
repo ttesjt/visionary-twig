@@ -1,4 +1,5 @@
 import { contains } from './module-targets.mjs';
+import { checkWorkspaceIdentity, checkPublishedConsumers } from './published-workspaces.mjs';
 import { checkUiTextSource } from './ui-text-policy.mjs';
 import {
   checkPackageWorkspace,
@@ -68,11 +69,15 @@ export function checkWorkspace(root, { checkExports = true } = {}) {
     policies,
     checkExports,
     rules: {
+      checkIdentity: checkWorkspaceIdentity,
       checkRelativeImport({ workspace: { location }, specifier, code, report }) {
         if (location === 'packages' && code && /\.(css|scss|sass|less)$/.test(specifier))
           report('application entries select stylesheets.');
       },
       checkRepository(workspaces, errors) {
+        checkPublishedConsumers(root, workspaces, errors, { checkInstalled: checkExports });
+        if (existsSync(path.join(root, 'packages/shared/published/package.json')))
+          errors.push('packages/shared/published is a source category, not a workspace package.');
         const packagesDirectory = path.join(root, 'packages');
         if (existsSync(packagesDirectory)) {
           for (const entry of readdirSync(packagesDirectory)) {

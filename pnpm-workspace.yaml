@@ -1,11 +1,14 @@
 packages:
   - apps/*
   - packages/shared/*
+  - packages/shared/published/*
   - packages/site/*
   - packages/adapters/*
   - packages/templates/*
   - '!packages/templates/node-library'
 packageManagerStrictVersion: true
+linkWorkspacePackages: false
+preferWorkspacePackages: false
 allowBuilds:
   esbuild: true
   sharp: true

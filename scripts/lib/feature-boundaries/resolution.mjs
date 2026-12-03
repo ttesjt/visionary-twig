@@ -40,7 +40,7 @@ export function createSourceResolver(workspaces, byName) {
       ? specifier.split('/').slice(0, 2).join('/')
       : specifier.split('/')[0];
     const imported = byName.get(name);
-    if (imported) {
+    if (imported && (imported.category !== 'published' || imported === workspace)) {
       const subpath = specifier === name ? '.' : './' + specifier.slice(name.length + 1);
       const source = sourceFile(imported.directory, publicTarget(imported.manifest, subpath));
       return source ? realpathSync(source) : undefined;

@@ -1,4 +1,4 @@
-# @frontend/json-resources
+# @ttesjt/json-resources
 
 Root exports: mergePreparedData / assertSafeData / freezePreparedData. Pure APIs import no Node, Next or application inputs.
 
@@ -6,7 +6,7 @@ Root exports: mergePreparedData / assertSafeData / freezePreparedData. Pure APIs
 
 The app owns strict schemas, defaults and explicit contract versions. Validation/freshness errors are fatal and do not choose a different source. Root shared dependencies remain independent of site/apps/adapters. Test with pnpm test from the root; package outputs must be built before consumer tests.
 
-See [infrastructure](../../../docs/common/infrastructure.md), [text](../../../docs/common/text-catalog.md), [configuration](../../../docs/common/app-config.md) and [Providers](../../../docs/template-repository/providers.md) for complete contracts and executable recipes.
+See [infrastructure](../../../../docs/common/infrastructure.md), [text](../../../../docs/common/text-catalog.md), [configuration](../../../../docs/common/app-config.md) and [Providers](../../../../docs/template-repository/providers.md) for complete contracts and executable recipes.
 
 ## API and independent use
 
@@ -18,13 +18,13 @@ outputs (such as Zod `.readonly()`). None of these pure utilities performs I/O.
 
 ```ts
 import { z } from 'zod';
-import { mergePreparedData } from '@frontend/json-resources';
+import { mergePreparedData } from '@ttesjt/json-resources';
 import {
   resolvePrepared,
   commitPrepared,
   checkPrepared,
   type PreparedDefinition,
-} from '@frontend/json-resources/node';
+} from '@ttesjt/json-resources/node';
 const schema = z.strictObject({ enabled: z.boolean() });
 const definition: PreparedDefinition = {
   namespace: 'settings',
@@ -76,7 +76,7 @@ The guard coordinates preparation writers, not arbitrary edits to source files.
 
 No app/template registry, language keys, provider SDK or framework settings live here.
 
-Run `pnpm --filter @frontend/json-resources test`. Tests include interrupted
+Run `pnpm --filter @ttesjt/json-resources test`. Tests include interrupted
 multi-namespace replacement and recovery, not just successful file generation.
 
 ## Automatic optional overrides

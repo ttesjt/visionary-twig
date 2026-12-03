@@ -5,6 +5,12 @@ export { DEPENDENCY_GROUPS } from './workspace-discovery.mjs';
 export const WORKSPACE_GROUPS = [
   { parent: 'apps', location: 'apps', layer: 'app' },
   { parent: 'packages/shared', location: 'packages', layer: 'shared' },
+  {
+    parent: 'packages/shared/published',
+    location: 'packages',
+    layer: 'shared',
+    category: 'published',
+  },
   { parent: 'packages/site', location: 'packages', layer: 'site' },
   { parent: 'packages/adapters', location: 'packages', layer: 'adapter' },
   {

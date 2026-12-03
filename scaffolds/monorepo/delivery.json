@@ -30,6 +30,7 @@
     "scripts/lib/workspace-layers.mjs",
     "scripts/lib/module-targets.mjs",
     "scripts/lib/package-policy.mjs",
+    "scripts/lib/published-workspaces.mjs",
     "scripts/lib/workspace-policy.mjs",
     "scripts/list-apps.mjs",
     "scripts/prepare-app.mjs",

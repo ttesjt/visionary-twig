@@ -1,8 +1,8 @@
 {
-  "name": "@frontend/text-catalog",
-  "version": "0.1.0",
+  "name": "@ttesjt/text-catalog",
+  "version": "0.1.1",
   "description": "Typed UI text catalogs with explicit preparation",
-  "private": true,
+  "private": false,
   "type": "module",
   "workspaceKind": "react-library",
   "exports": {
@@ -87,5 +87,10 @@
         "resource/content.ts"
       ]
     }
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

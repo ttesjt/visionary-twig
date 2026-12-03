@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { readReleaseConfiguration } from './manifest.mjs';
 import { emitReleaseModules } from './modules.mjs';
 
-/** Builds an independent artifact while source workspaces retain their normal identity. */
+/** Builds an independent artifact from the maintained public package sources. */
 export async function buildRelease(
   root,
   destination,

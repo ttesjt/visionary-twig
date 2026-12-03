@@ -44,6 +44,15 @@ export const libraryPolicy = {
   files: libraryFiles,
 };
 
+export function checkPrivateWorkspaceIdentity({ manifest }, scope, label, errors) {
+  if (
+    manifest.private !== true ||
+    manifest.type !== 'module' ||
+    !manifest.name?.startsWith(scope + '/')
+  )
+    errors.push(label + ': workspaces must be private ESM packages in the root scope.');
+}
+
 function walk(directory, includeBuildOutput = false) {
   if (!existsSync(directory)) return [];
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -137,13 +146,7 @@ export function checkPackageWorkspace(root, { groups, policies, rules = {}, chec
     }
     if (policy.location !== location)
       errors.push(label + ': this workspaceKind belongs in ' + policy.location + '/.');
-    if (
-      manifest.private !== true ||
-      manifest.type !== 'module' ||
-      !manifest.name?.startsWith(scope + '/')
-    ) {
-      errors.push(label + ': workspaces must be private ESM packages in the root scope.');
-    }
+    (rules.checkIdentity ?? checkPrivateWorkspaceIdentity)(workspace, scope, label, errors);
     for (const script of policy.scripts) {
       if (typeof manifest.scripts?.[script] !== 'string' || !manifest.scripts[script].trim()) {
         errors.push(
@@ -169,7 +172,11 @@ export function checkPackageWorkspace(root, { groups, policies, rules = {}, chec
         rules.checkDependency?.(workspace, dependency, byName.get(dependency), label, errors);
         if (range === 'workspace:*' && !byName.has(dependency))
           errors.push(label + ': unknown workspace dependency ' + dependency + '.');
-        if (byName.has(dependency) && range !== 'workspace:*')
+        if (
+          byName.has(dependency) &&
+          byName.get(dependency).category !== 'published' &&
+          range !== 'workspace:*'
+        )
           errors.push(label + ': internal dependency ' + dependency + ' must use workspace:*.');
         if (location === 'packages' && byName.get(dependency)?.location === 'apps')
           errors.push(label + ': packages cannot depend on application hosts.');

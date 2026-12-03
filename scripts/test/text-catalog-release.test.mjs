@@ -58,13 +58,13 @@ test('external package aliases rewrite JavaScript and declaration references wit
 
 test('module relocation recognizes declaration imports, ESM exports and client directives', () => {
   const source = `'use client';
-import type { Value } from '@frontend/json-resources';
-export type V = import('@frontend/json-resources/resource').Value;
+import type { Value } from '@sample/json';
+export type V = import('@sample/json/resource').Value;
 export { value } from './value.js';
 const load = () => import('./lazy.js');`;
   assert.deepEqual(
     moduleSpecifiers('entry.d.ts', source).map((reference) => reference.value),
-    ['@frontend/json-resources', '@frontend/json-resources/resource', './value.js', './lazy.js']
+    ['@sample/json', '@sample/json/resource', './value.js', './lazy.js']
   );
   assert.throws(
     () => moduleSpecifiers('entry.js', 'const value = import(computed);'),

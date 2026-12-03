@@ -1,2 +1,2 @@
-export const JSON_PACKAGE_DIRECTORY = 'packages/shared/json-resources';
-export const TEXT_PACKAGE_DIRECTORY = 'packages/shared/text-catalog';
+export const JSON_PACKAGE_DIRECTORY = 'packages/shared/published/json-resources';
+export const TEXT_PACKAGE_DIRECTORY = 'packages/shared/published/text-catalog';

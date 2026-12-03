@@ -13,7 +13,8 @@ export function dependencyFilters(root, targets, { includeTargets = false } = {}
   const selected = new Set();
   function visit(manifest) {
     for (const group of DEPENDENCY_GROUPS)
-      for (const name of Object.keys(manifest[group] ?? {})) {
+      for (const [name, version] of Object.entries(manifest[group] ?? {})) {
+        if (!version.startsWith('workspace:')) continue;
         const entry = packages.get(name);
         if (!entry || selected.has(entry.relative)) continue;
         selected.add(entry.relative);

@@ -3,3 +3,5 @@ packages:
   - packages/shared/*
   - packages/site/*
   - packages/adapters/*
+linkWorkspacePackages: false
+preferWorkspacePackages: false

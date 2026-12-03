@@ -144,6 +144,7 @@ export function checkEntryBoundaries(workspaces, byName) {
               : specifier.split('/')[0];
             const imported = byName.get(name);
             if (!imported) continue;
+            if (imported.category === 'published' && imported !== workspace) continue;
             const subpath = specifier === name ? '.' : './' + specifier.slice(name.length + 1);
             const targetKind = imported.manifest.workspaceEntrypoints?.[subpath];
             if (kind !== 'node' && targetKind === 'node') {
