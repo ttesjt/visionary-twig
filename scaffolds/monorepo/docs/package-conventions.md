@@ -52,7 +52,7 @@ Concrete providers use the adapters layer while retaining their node-library for
 
 Root typed lint runs root/tooling checks, then each workspace’s existing lint command in separate processes. This releases TypeScript project-service memory between workspaces while preserving the same shared ESLint rules. It also works with generated projects containing only selected packages/apps.
 
-Packages may declare workspaceEntrypoints mapping public exports to pure/client/node. Source checks follow transitive workspace imports: pure entries reject React/Node, client entries reject Node, and client entries must retain a leading directive. Type-only imports do not create runtime edges. TextCatalog, AppConfig and prepared-data declare these contracts explicitly.
+Packages may declare workspaceEntrypoints mapping public exports to pure/client/node. Source checks follow transitive workspace imports: pure entries reject React/Node, client entries reject Node, and client entries must retain a leading directive. Type-only imports do not create runtime edges. TextCatalog, AppConfig and json-resources declare these contracts explicitly.
 
 ## Code organization and enforcement
 

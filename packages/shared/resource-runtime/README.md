@@ -58,7 +58,7 @@ errors and navigation. Server/client components exchange the JSON snapshot as
 props; no custom global hydration script is needed. Client-only rendering is a
 host concern. See the plain-next template for an independent Next integration.
 
-Run the package test/typecheck scripts after building prepared-data. All exports
+Run the package test/typecheck scripts after building json-resources. All exports
 are public package APIs; /react retains its client directive in dist.
 
 For controlled navigation, usePrepareResources() prepares a plan into the same

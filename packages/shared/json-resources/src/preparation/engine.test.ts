@@ -31,7 +31,7 @@ const definition: PreparedDefinition = {
   },
 };
 beforeEach(async () => {
-  app = await mkdtemp(path.join(tmpdir(), 'prepared-data-'));
+  app = await mkdtemp(path.join(tmpdir(), 'json-resources-'));
   await writeFile(
     path.join(app, 'default.json'),
     JSON.stringify({ title: 'Default', items: ['one', 'two'] })

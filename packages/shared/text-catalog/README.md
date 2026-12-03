@@ -91,7 +91,7 @@ export default {
 
 This configuration must run before generated files exist: never import runtime
 registry/contract types through its dependency chain. Use textResourcesDefinition
-in the existing prepared-data workflow. Defaults are
+in the existing json-resources workflow. Defaults are
 content/default/text/<locale>/<namespace>.json; ignored partial overrides are
 .local/content/text/<locale>/<namespace>.json. Auto/default/custom behavior, locks,
 rollback and freshness use the same infrastructure as AppConfig.

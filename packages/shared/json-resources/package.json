@@ -1,5 +1,5 @@
 {
-  "name": "@frontend/prepared-data",
+  "name": "@frontend/json-resources",
   "version": "0.1.0",
   "description": "Validated, reproducible prepared JSON inputs",
   "private": true,

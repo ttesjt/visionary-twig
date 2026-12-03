@@ -321,7 +321,7 @@ test('plain Next clone prepares namespace resources and AppConfig without restor
   assert.deepEqual(plan.packages.map((entry) => entry.manifest.name).sort(), [
     '@frontend/app-config',
     '@frontend/event-tracking',
-    '@frontend/prepared-data',
+    '@frontend/json-resources',
     '@frontend/resource-runtime',
     '@frontend/styles',
     '@frontend/text-catalog',

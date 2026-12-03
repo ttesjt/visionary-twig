@@ -1,4 +1,4 @@
-# @frontend/prepared-data
+# @frontend/json-resources
 
 Root exports: mergePreparedData / assertSafeData / freezePreparedData. Pure APIs import no Node, Next or application inputs.
 
@@ -18,13 +18,13 @@ outputs (such as Zod `.readonly()`). None of these pure utilities performs I/O.
 
 ```ts
 import { z } from 'zod';
-import { mergePreparedData } from '@frontend/prepared-data';
+import { mergePreparedData } from '@frontend/json-resources';
 import {
   resolvePrepared,
   commitPrepared,
   checkPrepared,
   type PreparedDefinition,
-} from '@frontend/prepared-data/node';
+} from '@frontend/json-resources/node';
 const schema = z.strictObject({ enabled: z.boolean() });
 const definition: PreparedDefinition = {
   namespace: 'settings',
@@ -76,7 +76,7 @@ The guard coordinates preparation writers, not arbitrary edits to source files.
 
 No app/template registry, language keys, provider SDK or framework settings live here.
 
-Run `pnpm --filter @frontend/prepared-data test`. Tests include interrupted
+Run `pnpm --filter @frontend/json-resources test`. Tests include interrupted
 multi-namespace replacement and recovery, not just successful file generation.
 
 ## Automatic optional overrides

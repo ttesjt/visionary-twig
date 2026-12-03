@@ -1,7 +1,7 @@
 import { readFileProjectCatalog, readFileProjectPage } from './files/data.ts';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { JsonResource } from '@frontend/prepared-data/resource';
+import { JsonResource } from '@frontend/json-resources/resource';
 import { TextResource, textContractSchema } from '@frontend/text-catalog/resource';
 import { createContentReader } from '@frontend/text-catalog/resource/content';
 import { TEXT_LOCALES, TEXT_NAMESPACES } from '../../site/text.ts';

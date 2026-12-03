@@ -49,7 +49,7 @@
   },
   "dependencies": {
     "zod": "catalog:",
-    "@frontend/prepared-data": "workspace:*"
+    "@frontend/json-resources": "workspace:*"
   },
   "peerDependencies": {
     "react": "catalog:"

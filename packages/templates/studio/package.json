@@ -40,7 +40,7 @@
     "@frontend/resource-runtime": "workspace:*",
     "@frontend/text-catalog": "workspace:*",
     "server-only": "catalog:",
-    "@frontend/prepared-data": "workspace:*",
+    "@frontend/json-resources": "workspace:*",
     "next-themes": "catalog:",
     "@frontend/studio": "workspace:*",
     "@frontend/ui-document": "workspace:*",

@@ -40,7 +40,7 @@ export async function buildTextCatalogRelease(root, destination) {
       {
         ...embedded,
         directory: path.join(root, EMBEDDED_PACKAGE_DIRECTORY),
-        output: 'dist/internal/prepared-data',
+        output: 'dist/internal/json-resources',
       },
     ].map((owner) => ({ ...owner, dist: path.join(owner.directory, 'dist') }));
     const entries = Object.values(source.exports).flatMap((entry) =>

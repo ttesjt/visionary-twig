@@ -23,13 +23,13 @@ test('release dependencies and all five entry identities are independent of work
 
 test('module relocation recognizes declaration imports, ESM exports and client directives', () => {
   const source = `'use client';
-import type { Value } from '@frontend/prepared-data';
-export type V = import('@frontend/prepared-data/resource').Value;
+import type { Value } from '@frontend/json-resources';
+export type V = import('@frontend/json-resources/resource').Value;
 export { value } from './value.js';
 const load = () => import('./lazy.js');`;
   assert.deepEqual(
     moduleSpecifiers('entry.d.ts', source).map((reference) => reference.value),
-    ['@frontend/prepared-data', '@frontend/prepared-data/resource', './value.js', './lazy.js']
+    ['@frontend/json-resources', '@frontend/json-resources/resource', './value.js', './lazy.js']
   );
   assert.throws(
     () => moduleSpecifiers('entry.js', 'const value = import(computed);'),

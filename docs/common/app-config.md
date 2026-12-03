@@ -27,7 +27,7 @@ configuration into a different starter without adding its schema and consumer.
 Objects merge recursively; arrays replace entirely; null is meaningful only when
 allowed by the schema. A custom override may introduce a field omitted from the
 default object when the schema allows it. Unknown fields still fail. Unsafe JSON
-keys and escaping paths/symlinks fail. Shared mechanics live only in prepared-data.
+keys and escaping paths/symlinks fail. Shared mechanics live only in json-resources.
 
 ## Add configuration
 
@@ -102,4 +102,4 @@ input paths. Legacy single-file Config retains its app.json paths.
 
 For conversions, declare an optional sourceSchema in the namespace preparation
 entry and keep schema as the generated-value contract. The Runtime registry uses
-only that artifact schema. See [source conversion](../../packages/shared/prepared-data/README.md#source-conversion-and-artifact-validation).
+only that artifact schema. See [source conversion](../../packages/shared/json-resources/README.md#source-conversion-and-artifact-validation).

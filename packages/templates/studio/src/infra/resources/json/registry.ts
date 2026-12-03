@@ -3,7 +3,7 @@ import {
   validateJsonArtifact,
   type JsonSchemas,
   type JsonResourceManifest,
-} from '@frontend/prepared-data/resource';
+} from '@frontend/json-resources/resource';
 import type { ResourcePlan, ResourceDefinition } from '@frontend/resource-runtime';
 import { createResourcePlan } from '@frontend/resource-runtime';
 import { configSchemas } from '../../../site/config-schema';

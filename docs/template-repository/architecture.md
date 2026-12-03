@@ -55,7 +55,7 @@ the host. Demo composition is opt-in through the separate example stylesheet.
 
 ## Resources and lifecycle
 
-`prepared-data` owns merge, safe paths, transactions, rollback and freshness.
+`json-resources` owns merge, safe paths, transactions, rollback and freshness.
 `text-catalog`, `app-config` and the prepared JSON resource contracts own their
 specific validation/readers. Each host declares neutral default inputs, optional
 ignored custom inputs and fixed ignored generated artifacts. Installing or

@@ -8,7 +8,7 @@ import {
   capturePreparedState,
   resolvePrepared,
   commitPrepared,
-} from '@frontend/prepared-data/node';
+} from '@frontend/json-resources/node';
 import { textContractSchema } from '../contracts/schema.js';
 import { textResourceManifestSchema } from '../manifest.js';
 import type { InheritedTextKeys } from './resolve-locales.js';

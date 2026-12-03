@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { JsonResource } from '@frontend/prepared-data/resource';
+import { JsonResource } from '@frontend/json-resources/resource';
 import { expect, it } from 'vitest';
 import { createContentReader } from '../../src/infra/resources';
 import {

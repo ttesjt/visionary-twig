@@ -2,7 +2,7 @@ import {
   resolvePreparedJson,
   type PreparedInputReader,
   type PreparedSource,
-} from '@frontend/prepared-data/node';
+} from '@frontend/json-resources/node';
 import {
   deriveTextContract,
   parseTextDictionary,

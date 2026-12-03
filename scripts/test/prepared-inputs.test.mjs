@@ -11,7 +11,7 @@ import {
   resolvePrepared,
   readPreparedSource,
   checkPrepared,
-} from '@frontend/prepared-data/node';
+} from '@frontend/json-resources/node';
 import { prepareInputs } from '../workspace/inputs.mjs';
 const root = path.resolve(import.meta.dirname, '../..');
 function fixture(context) {

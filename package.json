@@ -69,7 +69,7 @@
     "vitest": "catalog:",
     "yaml": "catalog:",
     "@frontend/text-catalog": "workspace:*",
-    "@frontend/prepared-data": "workspace:*",
+    "@frontend/json-resources": "workspace:*",
     "@frontend/app-config": "workspace:*",
     "zod": "catalog:"
   }
