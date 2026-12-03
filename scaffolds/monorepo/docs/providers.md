@@ -49,7 +49,7 @@ Providers just to make every context look alike.
 
 Use each public package API and its package README. Relevant shared contracts:
 [resource runtime](../packages/shared/resource-runtime/README.md),
-[Text](../packages/shared/text-catalog/README.md),
+[Text](https://www.npmjs.com/package/@ttesjt/text-catalog),
 [AppConfig](../packages/shared/app-config/README.md),
 [content blocks](../packages/shared/content-blocks/README.md) and
 [editor adapter](../packages/shared/puck-adapter/README.md).

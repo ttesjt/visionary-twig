@@ -49,7 +49,7 @@ add, remove or edit infra files without a template equality check.
 ## Current common capabilities
 
 - `@frontend/resource-runtime/json`: prepared JSON plan/container restoration.
-- `@frontend/text-catalog/resource/content`: explicit Content Text reference
+- `@ttesjt/text-catalog/resource/content`: explicit Content Text reference
   validation and resolution against an immutable JSON reader.
 - Infra adapts generated registries, provides server Text/Config/Content readers,
   scopes, Providers and Guardians, and keeps 404 transport names neutral.

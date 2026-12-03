@@ -185,8 +185,8 @@ test('full clone uses template hooks and supports renamed scope and app director
     'link:../../packages/shared/ui'
   );
   assert.equal(
-    lock.importers['.'].devDependencies['@review/text-catalog'].version,
-    'link:packages/shared/text-catalog'
+    lock.importers['.'].devDependencies['@ttesjt/text-catalog'].version,
+    '0.1.1(react@19.3.1)'
   );
   assert.equal(lock.importers['.'].devDependencies['@frontend/text-catalog'], undefined);
   const rootManifest = json(path.join(destination, 'package.json'));
@@ -291,7 +291,7 @@ test('library-only generation does not require the app copy runtime', async (con
   const destination = path.join(temporary(context), 'library');
   await createTemplateProject(sourceRoot, destination, { templates: ['node-library'] });
   const manifest = json(path.join(destination, 'package.json'));
-  assert.equal(manifest.devDependencies['@frontend/text-catalog'], undefined);
+  assert.equal(manifest.devDependencies['@ttesjt/text-catalog'], '0.1.1');
   assert.equal(typeof manifest.scripts['app:prepare'], 'string');
   assert.equal(manifest.scripts.validate.includes('app:check'), false);
   assert.deepEqual(checkWorkspace(destination, { checkExports: false }), []);
@@ -321,10 +321,8 @@ test('plain Next clone prepares namespace resources and AppConfig without restor
   assert.deepEqual(plan.packages.map((entry) => entry.manifest.name).sort(), [
     '@frontend/app-config',
     '@frontend/event-tracking',
-    '@frontend/json-resources',
     '@frontend/resource-runtime',
     '@frontend/styles',
-    '@frontend/text-catalog',
     '@frontend/ui',
   ]);
   const app = json(path.join(destination, 'apps/welcome/package.json'));
