@@ -45,7 +45,9 @@
     "content:check": "node scripts/prepare-app.mjs --kind content --check",
     "repo:clone": "node scripts/clone-repository.mjs",
     "library:clone": "node scripts/clone-library.mjs",
-    "check:templates": "node scripts/check-template-foundation.mjs"
+    "check:templates": "node scripts/check-template-foundation.mjs",
+    "release:text-catalog": "node scripts/release-text-catalog.mjs",
+    "verify:release:text-catalog": "node scripts/verify-text-catalog-release.mjs"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
