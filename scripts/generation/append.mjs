@@ -19,6 +19,8 @@ import { appendWorkspaceRecord } from './record.mjs';
 import { mergeWorkspaceContributions, mergeAdapterBuildPermissions } from './contributions.mjs';
 import { lockTarget, publishCandidate } from './transaction.mjs';
 import { qualifyWorkspace, runTargetCommand } from './execution.mjs';
+import { ensureResourceRegistry } from './registry.mjs';
+import { NODE_PRESET } from '../templates/presets.mjs';
 
 /** Prepare and validate away from user custom inputs, then publish one atomic app task. */
 export async function appendTemplate(source, target, options, { run = runTargetCommand } = {}) {
@@ -34,6 +36,7 @@ export async function appendTemplate(source, target, options, { run = runTargetC
     scratch = mkdtempSync(path.join(tmpdir(), 'template-add-'));
     const candidate = path.join(scratch, 'project');
     git(target, ['clone', '--quiet', '--no-hardlinks', '--no-local', '--', target, candidate]);
+    if (plan.preset !== NODE_PRESET) ensureResourceRegistry(candidate);
     const contributions = await materializePackages(candidate, plan, { packages: newPackages });
     mergeWorkspaceContributions(source, candidate, plan, contributions);
     appendWorkspaceRecord(source, candidate, record, plan);
@@ -50,6 +53,7 @@ export async function appendTemplate(source, target, options, { run = runTargetC
       'package.json',
       'pnpm-workspace.yaml',
       WORKSPACE_RECORD,
+      '.npmrc',
     ]);
     const selection = plan.templates[0];
     await qualifyWorkspace(
@@ -69,6 +73,7 @@ export async function appendTemplate(source, target, options, { run = runTargetC
       'pnpm-workspace.yaml',
       'pnpm-lock.yaml',
       WORKSPACE_RECORD,
+      '.npmrc',
     ]);
     for (const file of paths)
       if (
