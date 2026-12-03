@@ -67,7 +67,7 @@
     "@frontend/content-blocks": "workspace:*",
     "@frontend/puck-adapter": "workspace:*",
     "@frontend/storage": "workspace:*",
-    "@frontend/text-catalog": "workspace:*",
+    "@ttesjt/text-catalog": "0.1.1",
     "@frontend/ui-document": "workspace:*",
     "zod": "catalog:"
   },

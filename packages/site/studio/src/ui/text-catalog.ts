@@ -1,4 +1,4 @@
-import { textTemplateSchema } from '@frontend/text-catalog';
+import { textTemplateSchema } from '@ttesjt/text-catalog';
 import { z } from 'zod';
 import defaults from './text/default.json' with { type: 'json' };
 export const STUDIO_TEXT_KEYS = [

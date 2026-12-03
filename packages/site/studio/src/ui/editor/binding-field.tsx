@@ -1,5 +1,5 @@
 import { Button } from '@frontend/ui';
-import { formatText } from '@frontend/text-catalog';
+import { formatText } from '@ttesjt/text-catalog';
 import { useState } from 'react';
 import { z } from 'zod';
 import { SemanticField, unwrap } from '@frontend/puck-adapter/fields';
