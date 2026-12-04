@@ -59,6 +59,23 @@ prepared languages return `undefined` silently, without a placeholder or
 resource guards remain strict. Composed/React readers also expose this method;
 custom `TextReadView` implementations must implement it.
 
+Both methods accept `fallback` alongside `locale` in the fourth argument:
+
+```ts
+const title = text.getText('personal-artwork', `${id}.title`, undefined, {
+  fallback: item.title,
+});
+const body = text.tryGetText('personal-artwork', `${id}.body`, undefined, {
+  fallback: item.note,
+});
+```
+
+Only a miss uses the fallback. Existing values, including `''`, take priority;
+fallback text is returned literally without interpolation. Empty fallbacks are
+valid, and `undefined` retains each method's default. Missing `getText` reads
+still call `onMissing`, while `tryGetText` stays silent. Interpolation errors on
+hits still throw, and non-string fallbacks reject when used.
+
 Construct the resource after required dictionaries are ready. The container owns
 validated immutable data and performs no downloads. Duplicate or unknown
 namespaces, invalid dictionaries and exhausted locale capacity reject. Each

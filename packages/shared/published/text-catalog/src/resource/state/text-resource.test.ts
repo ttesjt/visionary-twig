@@ -130,6 +130,16 @@ function typeContract(text: TextReadView<typeof contracts>) {
   const optional: string | undefined = text.tryGetText('common', `${id}.body`);
   const fallback: string = optional ?? 'Note';
   void fallback;
+  const configuredFallback: string = text.getText('common', 'title', undefined, {
+    fallback: 'Stored title',
+  });
+  void configuredFallback;
+  text.tryGetText('common', `${id}.body`, undefined, { fallback: optional });
+  text.getText('common', 'title', undefined, { fallback: undefined });
+  // @ts-expect-error fallback is text, not arbitrary JSON
+  text.getText('common', 'title', undefined, { fallback: 42 });
+  // @ts-expect-error optional lookups also reject non-string fallbacks
+  text.tryGetText('common', `${id}.body`, undefined, { fallback: null });
   // @ts-expect-error optional lookups must not pretend a string is guaranteed
   const required: string = text.tryGetText('common', `${id}.body`);
   void required;

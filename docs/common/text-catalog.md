@@ -20,6 +20,18 @@ dictionary validation remain enforced. This API is available in the source but
 not yet included in the published `0.1.1`; projects pinned to that version need
 a future release before using it.
 
+Both getters also support an unreleased `fallback` option:
+
+```ts
+const title = text.getText(namespace, titleKey, undefined, { fallback: item.title });
+const body = text.tryGetText(namespace, bodyKey, undefined, { fallback: item.note });
+```
+
+Fallback is literal text used only on a miss; hits and empty strings are preserved.
+Omitted/undefined fallback keeps the existing defaults (`namespace.key` and
+`undefined`, respectively). Missing `getText` reads still invoke `onMissing`;
+`tryGetText` does not. Neither method uses fallback to hide interpolation errors.
+
 ## Files and commands
 
 | Path                                                  | Purpose                                      |
