@@ -28,6 +28,13 @@ assert.equal(text.getText('main', 'greeting', { name: 'Reader' }), 'Hello Reader
 assert.throws(() => text.getText('main', 'greeting', {}), TextInterpolationError);
 assert.equal(text.getText('main', 'absent'), 'main.absent');
 assert.deepEqual(diagnostics, [['main', 'absent', 'en']]);
+assert.equal(text.tryGetText('main', 'greeting'), 'Hello {name}');
+assert.equal(text.tryGetText('main', 'greeting', { name: 0 }), 'Hello 0');
+assert.equal(text.tryGetText('main', 'absent') ?? 'Note', 'Note');
+assert.equal(text.tryGetText('unknown', 'absent'), undefined);
+assert.equal(text.tryGetText('main', 'title', undefined, { locale: 'zh' }), undefined);
+assert.deepEqual(diagnostics, [['main', 'absent', 'en']]);
+assert.throws(() => text.tryGetText('main', 'greeting', {}), TextInterpolationError);
 const page = new TextResource(registry, [
   {
     locale: 'en',
@@ -36,6 +43,9 @@ const page = new TextResource(registry, [
 ]).createView('en', { parent: text });
 assert.equal(page.getText('main', 'title'), 'Welcome');
 assert.equal(page.getText('demo', 'detail'), 'Details');
+assert.equal(page.tryGetText('main', 'title'), 'Welcome');
+assert.equal(page.tryGetText('demo', 'detail'), 'Details');
+assert.equal(page.tryGetText('demo', 'optional'), undefined);
 assert.throws(() => container.createView('en', { parent: text }), /inherited text namespace/u);
 assert.equal(Object.isFrozen(page), true);
 assert.equal(formatText('File {name}', { name: 'sample' }), 'File sample');

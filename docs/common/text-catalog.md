@@ -11,6 +11,15 @@ provides the JSON resource and preparation engine. Generated projects install
 fixed npm versions, without copying these package sources. The host owns input
 declarations, resource plans, Providers and the loading lifecycle.
 
+## Optional lookups
+
+`text.tryGetText(namespace, key, values?, options?)` returns `string | undefined`
+without missing-key diagnostics. It accepts dynamic IDs, preserves empty strings,
+and shares `getText` interpolation and locale options. Required resources and
+dictionary validation remain enforced. This API is available in the source but
+not yet included in the published `0.1.1`; projects pinned to that version need
+a future release before using it.
+
 ## Files and commands
 
 | Path                                                  | Purpose                                      |

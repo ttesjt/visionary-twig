@@ -45,6 +45,20 @@ Invalid or missing interpolation values raise `TextInterpolationError`, which
 includes namespace, key and locale without exposing supplied values. Missing text
 returns `namespace.key` and calls an optional `onMissing` diagnostic callback.
 
+For optional fields with dynamic IDs, use
+`tryGetText(namespace, key, values?, { locale }?)`, returning `string | undefined`:
+
+```ts
+const body = text.tryGetText('personal-artwork', `${id}.body`) ?? item.note;
+```
+
+Namespace/key arguments can be dynamic strings. Missing keys, namespaces or
+prepared languages return `undefined` silently, without a placeholder or
+`onMissing`. Empty strings remain valid hits. Interpolation on a hit follows
+`getText` and still rejects invalid values. Preparation validation and required
+resource guards remain strict. Composed/React readers also expose this method;
+custom `TextReadView` implementations must implement it.
+
 Construct the resource after required dictionaries are ready. The container owns
 validated immutable data and performs no downloads. Duplicate or unknown
 namespaces, invalid dictionaries and exhausted locale capacity reject. Each

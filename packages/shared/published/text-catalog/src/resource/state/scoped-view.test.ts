@@ -19,6 +19,11 @@ describe('scoped text views', () => {
     const local = resource(page).createView('en', { parent });
     expect(local.getText('main', 'title')).toBe('Main');
     expect(local.getText('page', 'greeting', { name: 'Reader' })).toBe('Hello Reader');
+    expect(local.tryGetText('main', 'title')).toBe('Main');
+    expect(local.tryGetText('page', 'greeting', { name: 'Reader' })).toBe('Hello Reader');
+    expect(local.tryGetText('page', 'absent')).toBeUndefined();
+    expect(local.tryGetText('unknown', 'title')).toBeUndefined();
+    expect(local.tryGetText('main', 'title', undefined, { locale: 'zh' })).toBeUndefined();
     expect(local.hasText('page', 'en', '1')).toBe(true);
     expect(local.hasText('page', 'zh', '1')).toBe(false);
     expect(local.hasText('page', 'en', '2')).toBe(false);
@@ -43,6 +48,8 @@ describe('scoped text views', () => {
     const after = resource(page).createView('en', { parent: nextParent });
     expect(before.getText('page', 'title')).toBe('Page');
     expect(before.getText('main', 'title')).toBe('Main');
+    expect(before.tryGetText('main', 'title')).toBe('Main');
+    expect(after.tryGetText('main', 'title')).toBe('Updated main');
     expect(after.getText('main', 'title')).toBe('Updated main');
   });
 

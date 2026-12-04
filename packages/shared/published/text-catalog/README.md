@@ -59,6 +59,22 @@ name, never the supplied value. Runtime missing text returns namespace.key and
 calls optional onMissing. Missing required resources remain a host loader error;
 getter diagnostics do not substitute for initialization.
 
+`tryGetText(namespace, key, values?, {locale}?)` synchronously returns
+`string | undefined`. It accepts dynamic namespace/key strings for optional fields
+whose keys cannot be enumerated in calling code:
+
+```ts
+const body = text.tryGetText('personal-artwork', `${id}.body`) ?? item.note;
+```
+
+Missing keys, namespaces or prepared languages return `undefined` without calling
+`onMissing` or producing a placeholder. An existing empty string stays `''`; use
+`??` when only absence should fall back. Hits use the same raw-template and
+interpolation rules as `getText`, including `TextInterpolationError` on invalid
+values. This does not relax dictionary preparation, required resources or loading
+guards. Use typed `getText` for known required keys. Custom `TextReadView`
+implementations must provide both methods; inherited readers expose both.
+
 TextResource validates all constructor inputs before returning a prepared container.
 It owns its dictionaries and contract metadata. Unknown/duplicate namespaces, invalid
 locale/version/dictionary/variables and exhausted locale capacity reject. maxLocales
