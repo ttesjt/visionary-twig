@@ -23,6 +23,11 @@ const id: string = 'entry';
 const body: string | undefined = view.tryGetText('main', `${id}.body`);
 const fallback: string = body ?? 'Note';
 void fallback;
+const fallbackTitle: string = view.getText('main', 'title', undefined, { fallback: 'Stored title' });
+void fallbackTitle;
+view.tryGetText('main', `${id}.body`, undefined, { fallback: body });
+// @ts-expect-error fallback is text, not arbitrary JSON.
+view.getText('main', 'title', undefined, { fallback: 42 });
 // @ts-expect-error An optional lookup does not guarantee a string.
 const requiredBody: string = view.tryGetText('main', `${id}.body`);
 void requiredBody;

@@ -16,13 +16,23 @@ export interface TextReadView<C extends TextContractsInput> {
     key: K,
     ...args: TextArguments<C, N, K>
   ): string;
-  /** Optional dynamic lookup. Absence is silent; interpolation errors still reject. */
+  /** Optional dynamic lookup. Absence uses fallback or undefined, without diagnostics. */
   tryGetText(
     namespace: string,
     key: string,
     values?: Readonly<Record<string, string | number>>,
     options?: TextReadOptions
   ): string | undefined;
+}
+function readFallback(
+  options: TextReadOptions | undefined,
+  namespace: string,
+  key: string
+): string | undefined {
+  const fallback = options?.fallback;
+  if (fallback !== undefined && typeof fallback !== 'string')
+    throw new TypeError(`Text fallback must be a string: ${namespace}.${key}`);
+  return fallback;
 }
 function tryReadText(
   entries: TextEntries,
@@ -64,8 +74,9 @@ export function createTextReadView<C extends TextContractsInput>(
       const language = args[1]?.locale ?? locale;
       const value = tryReadText(owned, namespace, key, language, args[0]);
       if (value !== undefined) return value;
+      const fallback = readFallback(args[1], namespace, key);
       missing?.(namespace, key, language);
-      return `${namespace}.${key}`;
+      return fallback ?? `${namespace}.${key}`;
     },
     tryGetText(
       namespace: string,
@@ -73,7 +84,8 @@ export function createTextReadView<C extends TextContractsInput>(
       values?: Readonly<Record<string, string | number>>,
       options?: TextReadOptions
     ): string | undefined {
-      return tryReadText(owned, namespace, key, options?.locale ?? locale, values);
+      const value = tryReadText(owned, namespace, key, options?.locale ?? locale, values);
+      return value === undefined ? readFallback(options, namespace, key) : value;
     },
   });
 }

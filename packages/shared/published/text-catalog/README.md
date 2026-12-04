@@ -75,6 +75,24 @@ values. This does not relax dictionary preparation, required resources or loadin
 guards. Use typed `getText` for known required keys. Custom `TextReadView`
 implementations must provide both methods; inherited readers expose both.
 
+Both getters accept a literal `fallback` in their existing fourth argument:
+
+```ts
+const title = text.getText('personal-artwork', `${id}.title`, undefined, {
+  fallback: item.title,
+});
+const body = text.tryGetText('personal-artwork', `${id}.body`, undefined, {
+  fallback: item.note,
+});
+```
+
+Fallback is used only on a miss, including missing namespaces or requested
+languages. It is returned verbatim without interpolation; hits (including `''`)
+win and do not read the fallback. An empty fallback is valid, and `undefined`
+retains the getter's default: `namespace.key` for `getText`, `undefined` for
+`tryGetText`. `getText` still calls `onMissing`; `tryGetText` stays silent.
+Bad interpolation on a hit still throws. Non-string fallbacks reject when used.
+
 TextResource validates all constructor inputs before returning a prepared container.
 It owns its dictionaries and contract metadata. Unknown/duplicate namespaces, invalid
 locale/version/dictionary/variables and exhausted locale capacity reject. maxLocales

@@ -18,6 +18,8 @@ export type TextValues<C extends TextContractsInput, N extends keyof C, K extend
   : Readonly<Record<Variables<C, N, K>, string | number>>;
 export interface TextReadOptions {
   readonly locale?: string;
+  /** Literal text used only when lookup misses. Undefined keeps the getter's default. */
+  readonly fallback?: string | undefined;
 }
 export type TextArguments<C extends TextContractsInput, N extends keyof C, K extends keyof C[N]> = [
   values?: TextValues<C, N, K>,
