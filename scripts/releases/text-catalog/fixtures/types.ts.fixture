@@ -19,6 +19,15 @@ const resource = new TextResource(contracts, [
 ]);
 const view: TextReadView<typeof contracts> = resource.createView('en');
 view.getText('main', 'greeting', { name: 'Reader' });
+const id: string = 'entry';
+const body: string | undefined = view.tryGetText('main', `${id}.body`);
+const fallback: string = body ?? 'Note';
+void fallback;
+// @ts-expect-error An optional lookup does not guarantee a string.
+const requiredBody: string = view.tryGetText('main', `${id}.body`);
+void requiredBody;
+// @ts-expect-error Optional interpolation still accepts only string/number values.
+view.tryGetText('main', 'greeting', { name: true });
 // @ts-expect-error Generated contracts reject unknown keys.
 view.getText('main', 'absent');
 // @ts-expect-error Generated contracts reject unknown variables.

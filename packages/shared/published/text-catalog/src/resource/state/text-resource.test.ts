@@ -37,7 +37,10 @@ describe('flat TextResource', () => {
     const format = vi.spyOn(formatting, 'formatTextParts');
     const text = prepared().createView('en');
     const compiled = parse.mock.calls.length;
-    for (let i = 0; i < 5; i++) text.getText('common', 'greeting');
+    for (let i = 0; i < 5; i++) {
+      text.getText('common', 'greeting');
+      text.tryGetText('common', 'greeting');
+    }
     expect(format).not.toHaveBeenCalled();
     expect(parse).toHaveBeenCalledTimes(compiled);
     expect(text.getText('common', 'greeting', { name: '{literal}' })).toBe('Hello {literal}');
@@ -123,6 +126,15 @@ describe('flat TextResource', () => {
 function typeContract(text: TextReadView<typeof contracts>) {
   text.getText('common', 'greeting');
   text.getText('common', 'greeting', { name: 'Reader' });
+  const id: string = 'dynamic';
+  const optional: string | undefined = text.tryGetText('common', `${id}.body`);
+  const fallback: string = optional ?? 'Note';
+  void fallback;
+  // @ts-expect-error optional lookups must not pretend a string is guaranteed
+  const required: string = text.tryGetText('common', `${id}.body`);
+  void required;
+  // @ts-expect-error interpolation values remain strings or finite numbers at runtime
+  text.tryGetText('common', 'greeting', { name: true });
   // @ts-expect-error unknown namespace
   text.getText('absent', 'title');
   // @ts-expect-error unknown literal flat key

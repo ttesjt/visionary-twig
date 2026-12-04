@@ -3,6 +3,7 @@ import type {
   TextArguments,
   TextKey,
   TextContractsInput,
+  TextReadOptions,
 } from '../contracts/types.js';
 import type { TextEntries } from './types.js';
 import { interpolateText } from './interpolation.js';
@@ -15,20 +16,23 @@ export interface TextReadView<C extends TextContractsInput> {
     key: K,
     ...args: TextArguments<C, N, K>
   ): string;
+  /** Optional dynamic lookup. Absence is silent; interpolation errors still reject. */
+  tryGetText(
+    namespace: string,
+    key: string,
+    values?: Readonly<Record<string, string | number>>,
+    options?: TextReadOptions
+  ): string | undefined;
 }
-export function readText(
+function tryReadText(
   entries: TextEntries,
   namespace: string,
   key: string,
   locale: string,
-  values: Readonly<Record<string, string | number>> | undefined,
-  missing: MissingText | undefined
-): string {
+  values: Readonly<Record<string, string | number>> | undefined
+): string | undefined {
   const entry = entries.get(namespace)?.get(locale);
-  if (!entry || !Object.hasOwn(entry.dictionary, key)) {
-    missing?.(namespace, key, locale);
-    return `${namespace}.${key}`;
-  }
+  if (!entry || !Object.hasOwn(entry.dictionary, key)) return undefined;
   const raw = entry.dictionary[key];
   if (raw === undefined) throw new Error('Missing installed text.');
   if (values === undefined) return raw;
@@ -57,7 +61,19 @@ export function createTextReadView<C extends TextContractsInput>(
       key: K,
       ...args: TextArguments<C, N, K>
     ): string {
-      return readText(owned, namespace, key, args[1]?.locale ?? locale, args[0], missing);
+      const language = args[1]?.locale ?? locale;
+      const value = tryReadText(owned, namespace, key, language, args[0]);
+      if (value !== undefined) return value;
+      missing?.(namespace, key, language);
+      return `${namespace}.${key}`;
+    },
+    tryGetText(
+      namespace: string,
+      key: string,
+      values?: Readonly<Record<string, string | number>>,
+      options?: TextReadOptions
+    ): string | undefined {
+      return tryReadText(owned, namespace, key, options?.locale ?? locale, values);
     },
   });
 }
@@ -83,6 +99,19 @@ export function composeTextViews<C extends TextContractsInput>(
       ...args: TextArguments<C, N, K>
     ): string {
       return (namespaces.has(namespace) ? local : parent).getText(namespace, key, ...args);
+    },
+    tryGetText(
+      namespace: string,
+      key: string,
+      values?: Readonly<Record<string, string | number>>,
+      options?: TextReadOptions
+    ): string | undefined {
+      return (namespaces.has(namespace) ? local : parent).tryGetText(
+        namespace,
+        key,
+        values,
+        options
+      );
     },
   });
 }
