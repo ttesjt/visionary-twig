@@ -16,11 +16,10 @@ declarations, resource plans, Providers and the loading lifecycle.
 `text.tryGetText(namespace, key, values?, options?)` returns `string | undefined`
 without missing-key diagnostics. It accepts dynamic IDs, preserves empty strings,
 and shares `getText` interpolation and locale options. Required resources and
-dictionary validation remain enforced. This API is available in the source but
-not yet included in the published `0.1.1`; projects pinned to that version need
-a future release before using it.
+dictionary validation remain enforced. This API is available from `0.2.0`;
+projects pinned to `0.1.1` must upgrade before using it.
 
-Both getters also support an unreleased `fallback` option:
+From `0.2.0`, both getters also support a `fallback` option:
 
 ```ts
 const title = text.getText(namespace, titleKey, undefined, { fallback: item.title });
