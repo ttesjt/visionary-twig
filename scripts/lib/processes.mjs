@@ -3,10 +3,13 @@ import { setTimeout, clearTimeout } from 'node:timers';
 
 export const PROCESS_SHUTDOWN_GRACE_MS = 3000;
 
-export function pnpmCommand(args) {
-  return process.env.npm_execpath
-    ? [process.execPath, [process.env.npm_execpath, ...args]]
-    : ['pnpm', args];
+export function pnpmCommand(args, env = process.env) {
+  const executable = env.npm_execpath;
+  if (!executable) return ['pnpm', args];
+  // Standalone pnpm installs expose a native binary instead of a JavaScript entry.
+  return /\.[cm]?js$/u.test(executable)
+    ? [process.execPath, [executable, ...args]]
+    : [executable, args];
 }
 
 // Each POSIX child owns a process group, including its package-manager descendants.
