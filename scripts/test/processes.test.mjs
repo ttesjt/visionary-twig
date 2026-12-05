@@ -1,13 +1,38 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtempSync, existsSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { test } from 'node:test';
 import { URL } from 'node:url';
-import { runProcesses } from '../lib/processes.mjs';
+import { pnpmCommand, runProcesses } from '../lib/processes.mjs';
+
+test('pnpm executes a native package-manager binary directly', () => {
+  const args = ['--eval', 'console.log("native pnpm executable")'];
+  const [command, parameters] = pnpmCommand(args, { npm_execpath: process.execPath });
+  assert.equal(command, process.execPath);
+  assert.deepEqual(parameters, args);
+  assert.equal(execFileSync(command, parameters, { encoding: 'utf8' }), 'native pnpm executable\n');
+});
+
+test('pnpm runs JavaScript entries through Node and preserves argument boundaries', (context) => {
+  const root = mkdtempSync(path.join(tmpdir(), 'pnpm entry '));
+  context.after(() => rmSync(root, { recursive: true, force: true }));
+  const args = ['install', '--dir', 'workspace with spaces', 'literal;$(command)'];
+  for (const extension of ['js', 'cjs', 'mjs']) {
+    const executable = path.join(root, 'pnpm.' + extension);
+    writeFileSync(executable, 'console.log(JSON.stringify(process.argv.slice(2)));\n');
+    const [command, parameters] = pnpmCommand(args, { npm_execpath: executable });
+    assert.equal(command, process.execPath);
+    assert.deepEqual(JSON.parse(execFileSync(command, parameters, { encoding: 'utf8' })), args);
+  }
+});
+
+test('pnpm resolves through PATH when npm_execpath is absent', () => {
+  assert.deepEqual(pnpmCommand(['install'], {}), ['pnpm', ['install']]);
+});
 
 test('propagates failure and spawn errors', async () => {
   assert.equal(await runProcesses([[process.execPath, ['-e', 'process.exit(7)']]]), 7);

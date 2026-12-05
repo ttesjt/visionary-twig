@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { checkDeliveredDocumentation } from '../templates/documentation.mjs';
 import { createTemplateProject } from '../templates/generate.mjs';
@@ -65,9 +65,10 @@ export async function cloneRepository(
     git(candidate, ['var', 'GIT_AUTHOR_IDENT']);
     git(candidate, ['var', 'GIT_COMMITTER_IDENT']);
     await qualifyWorkspace(candidate, { ...options, browser: false }, run);
-    // Exclusive directory creation claims a new destination. cp refuses existing files and skips disposable outputs.
+    // Claim the destination exclusively, then copy its entries without recopying the existing root.
     mkdirSync(destination);
-    copySource(candidate, destination);
+    for (const entry of readdirSync(candidate))
+      copySource(path.join(candidate, entry), path.join(destination, entry));
     git(destination, ['init', '--quiet', '--initial-branch=main']);
     await run(
       destination,
