@@ -67,6 +67,11 @@ contributions. They never install, commit or edit root files. Common relocation
 is supplied by templates/initializers/next.mjs. Prepared defaults/custom/generated
 keep their existing lifecycle; private/default source selection never becomes a
 runtime behavior. Local inputs and previous generated/build outputs are excluded.
+Declared workspace directories with regular package manifests remain source even
+when named `test-results` or `playwright-report`. Their nested reports, build
+outputs, private inputs and Git-ignored content remain excluded. Package addition
+records existing manifests from the target and rejects a candidate that loses
+one; a missing copy is never treated as an intentionally removed package.
 
 ## Existing targets and conflicts
 
