@@ -1,5 +1,13 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { test } from 'node:test';
@@ -223,4 +231,64 @@ test('unbundled Twig uses the registered source and applies layer policy', async
     readJson(path.join(root, 'packages/shared/twig-example/package.json')).name,
     '@frontend/twig-example'
   );
+});
+
+test('existing report-named Node packages survive snapshots while actual reports stay local', async (context) => {
+  const root = await fixture(context);
+  await addPackage(root, { name: 'test-results' }, { run: noop });
+  await addPackage(root, { name: 'playwright-report' }, { run: noop });
+  const existing = readFileSync(path.join(root, 'packages/test-results/src/index.ts'));
+  const before = parse(readFileSync(path.join(root, 'pnpm-lock.yaml'), 'utf8'));
+  for (const relative of [
+    'test-results',
+    'playwright-report',
+    'packages/test-results/test-results',
+    'packages/playwright-report/playwright-report',
+  ]) {
+    mkdirSync(path.join(root, relative), { recursive: true });
+    writeFileSync(path.join(root, relative, 'artifact.json'), '{}\n');
+  }
+  await addPackage(
+    root,
+    { name: 'next-normal' },
+    {
+      run: async (directory) => {
+        if (existsSync(path.join(directory, '.git'))) return;
+        assert.deepEqual(
+          readFileSync(path.join(directory, 'packages/test-results/src/index.ts')),
+          existing
+        );
+        assert.equal(
+          existsSync(path.join(directory, 'packages/playwright-report/package.json')),
+          true
+        );
+        for (const relative of [
+          'test-results',
+          'playwright-report',
+          'packages/test-results/test-results',
+          'packages/playwright-report/playwright-report',
+        ])
+          assert.equal(existsSync(path.join(directory, relative)), false, relative);
+      },
+    }
+  );
+  const after = parse(readFileSync(path.join(root, 'pnpm-lock.yaml'), 'utf8'));
+  for (const name of ['test-results', 'playwright-report'])
+    assert.deepEqual(after.importers['packages/' + name], before.importers['packages/' + name]);
+  assert.deepEqual(readFileSync(path.join(root, 'packages/test-results/src/index.ts')), existing);
+  const lock = readFileSync(path.join(root, 'pnpm-lock.yaml'));
+  await assert.rejects(
+    addPackage(
+      root,
+      { name: 'lost-candidate' },
+      {
+        run: async (directory) => {
+          rmSync(path.join(directory, 'packages/test-results/package.json'), { force: true });
+        },
+      }
+    ),
+    /Existing workspace manifest is missing/u
+  );
+  assert.deepEqual(readFileSync(path.join(root, 'pnpm-lock.yaml')), lock);
+  assert.equal(existsSync(path.join(root, 'packages/lost-candidate')), false);
 });

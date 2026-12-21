@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parse } from 'yaml';
@@ -36,9 +36,67 @@ function rejects(root, args, pattern) {
   assert.notEqual(result.status, 0);
   assert.match(result.stderr + result.stdout, pattern);
 }
+async function verifyReportNamedPackages(root) {
+  await run(root, ['package:add', 'test-results']);
+  const packageDirectory = path.join(root, 'packages/test-results');
+  writeFileSync(path.join(packageDirectory, 'owned.txt'), 'user-owned package source\n');
+  const files = new Map(
+    ['package.json', 'src/index.ts', 'test/greet.test.ts', 'owned.txt'].map((file) => [
+      file,
+      readFileSync(path.join(packageDirectory, file)),
+    ])
+  );
+  const before = parse(readFileSync(path.join(root, 'pnpm-lock.yaml'), 'utf8'));
+  const reports = [
+    'test-results',
+    'playwright-report',
+    'packages/test-results/test-results',
+    'packages/test-results/playwright-report',
+  ];
+  for (const relative of reports) {
+    mkdirSync(path.join(root, relative), { recursive: true });
+    writeFileSync(path.join(root, relative, 'artifact.json'), '{}\n');
+  }
+  await run(root, ['package:add', 'next-normal']);
+  for (const [file, contents] of files)
+    assert.deepEqual(readFileSync(path.join(packageDirectory, file)), contents);
+  const next = parse(readFileSync(path.join(root, 'pnpm-lock.yaml'), 'utf8'));
+  assert.deepEqual(
+    next.importers['packages/test-results'],
+    before.importers['packages/test-results']
+  );
+  assert.equal(Object.keys(next.importers['packages/test-results'].devDependencies).length, 4);
+  await run(root, ['package:add', 'playwright-report']);
+  const reportImporter = parse(readFileSync(path.join(root, 'pnpm-lock.yaml'), 'utf8')).importers[
+    'packages/playwright-report'
+  ];
+  await run(root, ['package:add', 'next-report', '--offline']);
+  assert.deepEqual(
+    parse(readFileSync(path.join(root, 'pnpm-lock.yaml'), 'utf8')).importers[
+      'packages/playwright-report'
+    ],
+    reportImporter
+  );
+  await run(root, ['install', '--frozen-lockfile']);
+  const snapshot = path.join(scratch, 'node-source-snapshot');
+  copySource(root, snapshot);
+  for (const relative of reports)
+    assert.equal(existsSync(path.join(snapshot, relative)), false, relative);
+  for (const name of ['test-results', 'playwright-report'])
+    assert.equal(existsSync(path.join(snapshot, 'packages', name, 'package.json')), true);
+  for (const [file, contents] of files)
+    assert.deepEqual(readFileSync(path.join(snapshot, 'packages/test-results', file)), contents);
+  // The source reports remain user-owned; copying never removes them from the project.
+  for (const relative of reports)
+    assert.equal(existsSync(path.join(root, relative, 'artifact.json')), true);
+}
+
 async function qualify(root, node) {
   const head = git(root, ['rev-parse', 'HEAD']);
-  if (node) rmSync(path.join(root, 'packages/example-library'), { recursive: true });
+  if (node) {
+    rmSync(path.join(root, 'packages/example-library'), { recursive: true });
+    await verifyReportNamedPackages(root);
+  }
   writeFileSync(path.join(root, 'user-owned.txt'), 'preserve this custom file\n');
   const layer = node ? [] : ['--layer', 'shared'];
   for (const name of ['alpha', 'beta'])
@@ -115,7 +173,15 @@ async function qualify(root, node) {
     writeJson(manifestFile, manifest);
   } else {
     const lock = parse(readFileSync(path.join(root, 'pnpm-lock.yaml'), 'utf8'));
-    assert.deepEqual(Object.keys(lock.importers).sort(), ['.', 'packages/alpha', 'packages/beta']);
+    assert.deepEqual(Object.keys(lock.importers).sort(), [
+      '.',
+      'packages/alpha',
+      'packages/beta',
+      'packages/next-normal',
+      'packages/next-report',
+      'packages/playwright-report',
+      'packages/test-results',
+    ]);
     assert.equal(existsSync(path.join(root, 'apps')), false);
     assert.doesNotMatch(
       JSON.stringify(lock.packages),

@@ -9,6 +9,8 @@ import { copySource } from '../templates/files.mjs';
 import { readTemplateCatalog } from '../templates/catalog.mjs';
 import { planProject } from '../templates/plan.mjs';
 import { createTemplateProject } from '../templates/generate.mjs';
+import { materializePackages } from '../templates/materialize.mjs';
+import { git } from '../generation/git.mjs';
 import { targetFiles, rewritePackageNames } from '../templates/files.mjs';
 import { mergeRequirements } from '../templates/root-project.mjs';
 import { generationOptions } from '../generation/options.mjs';
@@ -403,4 +405,41 @@ test('copying source excludes arbitrary Git-ignored local data without dropping 
   assert.equal(existsSync(path.join(destination, 'notes.private.json')), false);
   assert.equal(existsSync(path.join(destination, 'default.json')), true);
   assert.equal(existsSync(path.join(destination, '.git')), false);
+});
+
+test('frontend assembly delivers tracked report-named shared packages without their output or private data', async (context) => {
+  const root = temporary(context);
+  const fixtureSource = path.join(root, 'source');
+  copySource(sourceRoot, fixtureSource);
+  git(fixtureSource, ['init', '--quiet']);
+  const template = (await readTemplateCatalog(fixtureSource)).find(
+    ({ id }) => id === 'node-library'
+  );
+  for (const name of ['test-results', 'playwright-report']) {
+    const destination = 'packages/shared/' + name;
+    const entry = { ...template, destination };
+    await materializePackages(fixtureSource, {
+      name: '@frontend/source',
+      scope: '@frontend',
+      packages: [],
+      templates: [entry],
+      mapping: { packages: { [template.manifest.name]: '@frontend/' + name } },
+    });
+    // These existing source files are tracked even when the general report ignore matches.
+    git(fixtureSource, ['add', '--force', '--', destination]);
+    for (const output of ['test-results', 'playwright-report', '.local']) {
+      mkdirSync(path.join(fixtureSource, destination, output));
+      writeFileSync(path.join(fixtureSource, destination, output, 'artifact.json'), '{}\n');
+    }
+  }
+  const destination = path.join(root, 'generated');
+  await createTemplateProject(fixtureSource, destination, { templates: [], allShared: true });
+  for (const name of ['test-results', 'playwright-report']) {
+    const directory = path.join(destination, 'packages/shared', name);
+    assert.equal(json(path.join(directory, 'package.json')).name, '@frontend/' + name);
+    assert.equal(existsSync(path.join(directory, 'src/index.ts')), true);
+    for (const output of ['test-results', 'playwright-report', '.local'])
+      assert.equal(existsSync(path.join(directory, output)), false, name + '/' + output);
+  }
+  assert.deepEqual(checkWorkspace(destination, { checkExports: false }), []);
 });

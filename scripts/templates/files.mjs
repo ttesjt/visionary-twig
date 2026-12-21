@@ -1,6 +1,8 @@
 import { cpSync, lstatSync, realpathSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { parse } from 'yaml';
+import { TEMPLATE_ID_PATTERN } from './identities.mjs';
 
 export const isTextSource = (name) => /\.(?:json|[cm]?[jt]sx?|md|ya?ml|css)$/u.test(name);
 
@@ -64,8 +66,53 @@ function ignoredSourcePaths(source) {
     .filter(Boolean)
     .map((file) => path.resolve(source, path.relative(canonicalSource, path.resolve(root, file))));
 }
+
+function workspaceMembership(source) {
+  let directory = lstatSync(source).isDirectory() ? source : path.dirname(source);
+  while (true) {
+    const config = path.join(directory, 'pnpm-workspace.yaml');
+    const stat = lstatSync(config, { throwIfNoEntry: false });
+    if (stat) {
+      if (!stat.isFile())
+        throw new Error('Workspace configuration must be a regular file: ' + config);
+      const { packages } = parse(readFileSync(config, 'utf8'));
+      if (!Array.isArray(packages) || packages.some((pattern) => typeof pattern !== 'string'))
+        throw new Error('Workspace packages must be an array of patterns.');
+      return (file) => {
+        const relative = path.relative(directory, file).split(path.sep).join('/');
+        return (
+          relative === '' ||
+          (!relative.startsWith('../') &&
+            packages.some(
+              (pattern) => !pattern.startsWith('!') && path.matchesGlob(relative, pattern)
+            ) &&
+            !packages.some(
+              (pattern) => pattern.startsWith('!') && path.matchesGlob(relative, pattern.slice(1))
+            ))
+        );
+      };
+    }
+    const parent = path.dirname(directory);
+    if (parent === directory) return () => false;
+    directory = parent;
+  }
+}
+
 export function copySource(source, destination, excluded = []) {
+  source = path.resolve(source);
   const ignored = ignoredSourcePaths(source);
+  let isWorkspace;
+  function workspaceOutput(file) {
+    isWorkspace ??= workspaceMembership(source);
+    if (!isWorkspace(file)) return false;
+    const stat = lstatSync(file);
+    if (stat.isSymbolicLink()) throw new Error('Source symlinks are unsupported: ' + file);
+    if (!stat.isDirectory()) return false;
+    const manifest = path.join(file, 'package.json');
+    const entry = lstatSync(manifest, { throwIfNoEntry: false });
+    if (entry?.isSymbolicLink()) throw new Error('Source symlinks are unsupported: ' + manifest);
+    return entry?.isFile() ?? false;
+  }
   cpSync(source, destination, {
     recursive: true,
     force: false,
@@ -75,7 +122,8 @@ export function copySource(source, destination, excluded = []) {
       const relative = path.relative(source, file).split(path.sep).join('/');
       if (
         ignored.some((entry) => file === entry || file.startsWith(entry + path.sep)) ||
-        GENERATED.has(name) ||
+        // Only ordinary workspace IDs may override output names; private/tool directories stay excluded.
+        (GENERATED.has(name) && !(TEMPLATE_ID_PATTERN.test(name) && workspaceOutput(file))) ||
         name.endsWith('.tsbuildinfo') ||
         name.endsWith('.log') ||
         (name.startsWith('.env') && name !== '.env.example') ||

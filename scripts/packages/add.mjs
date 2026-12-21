@@ -153,6 +153,14 @@ export async function addPackage(root, options, { run = runTargetCommand } = {})
         }
       )
     );
+    const previousLock = parse(baseline.get('pnpm-lock.yaml').toString());
+    const existingImporters = new Set(
+      Object.keys(previousLock.importers).filter((directory) =>
+        lstatSync(safeTargetPath(root, directory + '/package.json'), {
+          throwIfNoEntry: false,
+        })?.isFile()
+      )
+    );
     const bundled = safeTargetPath(root, '.twig/package-scaffold');
     const source = lstatSync(bundled, { throwIfNoEntry: false }) ? bundled : root;
     scratch = mkdtempSync(path.join(tmpdir(), 'twig-package-add-'));
@@ -218,14 +226,15 @@ export async function addPackage(root, options, { run = runTargetCommand } = {})
       '--frozen-lockfile',
       ...offline,
     ]);
-    const previousLock = parse(baseline.get('pnpm-lock.yaml').toString());
     const nextLock = parse(readFileSync(path.join(candidate, 'pnpm-lock.yaml'), 'utf8'));
     for (const [directory, importer] of Object.entries(previousLock.importers)) {
+      if (!existingImporters.has(directory)) continue;
       if (
-        directory !== '.' &&
-        !lstatSync(path.join(candidate, directory, 'package.json'), { throwIfNoEntry: false })
+        !lstatSync(safeTargetPath(candidate, directory + '/package.json'), {
+          throwIfNoEntry: false,
+        })?.isFile()
       )
-        continue;
+        throw new Error('Existing workspace manifest is missing from the candidate: ' + directory);
       if (!isDeepStrictEqual(importer, nextLock.importers[directory]))
         throw new Error(
           'Refusing to change existing dependency resolutions; reconcile existing manifest/lockfile changes first: ' +
