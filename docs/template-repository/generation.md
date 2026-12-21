@@ -2,7 +2,9 @@
 
 The source repository maintains framework sources and template recipes. User apps
 are generated into independent external pnpm monorepos. Source Git history,
-remotes, worktree metadata, templates and maintenance tools are not inherited.
+remotes, worktree metadata and app maintenance tools are not inherited. The
+registered Node scaffold is delivered as an inactive resource under
+`.twig/package-scaffold`, with shared package-generation helpers under `scripts/`.
 
 ## Public operations
 
@@ -184,3 +186,20 @@ An existing destination or setup output is rejected. Local output files are
 journaled for rollback alongside the generated source transaction. Setup or
 commit failure does not produce an app commit. A successful app initialization
 still produces one responsibility-scoped commit, including selected demo inputs.
+
+## In-workspace Node packages
+
+`pnpm package:add <name>` creates one Node library in a generated Node project's
+`packages/*`. Twig and generated frontend repositories require
+`--layer shared|site|adapters`. Scope, private ESM exports, scripts, tests and
+configs come from the registered `node-library` scaffold, delivered independently
+of example packages. No original checkout, local source path or network fetch of
+Twig is needed. Arbitrary template paths and other package kinds are unsupported.
+
+Package addition preserves existing edits and staged files, changes only its new
+package and root lockfile, and never commits. A generator lock coordinates it
+with app addition. Qualification checks existing source policy and documentation,
+updates the lockfile in an isolated snapshot and checks freezing before applying
+exclusive files. Installation uses `--ignore-scripts`. Source rollback preserves
+concurrent edits; disposable install links may require a frozen reinstall after
+failure. Review and validate meaningful package behavior before committing.

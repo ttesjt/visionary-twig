@@ -92,3 +92,6 @@ repository-wide validation still builds and tests them. Clone planning excludes 
 entire published directory, including bare delivery and dependency closure.
 
 Use the [release guide](resource-package-releases.md) for reproducible npm artifacts.
+
+Create Node libraries with `pnpm package:add <name> --layer shared|site|adapters`;
+see [repository conventions](repository-conventions.md#node-library-creation).

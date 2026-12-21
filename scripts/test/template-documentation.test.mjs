@@ -24,7 +24,7 @@ const scenarios = [
 for (const scenario of scenarios) {
   test(`${scenario.id} keeps scaffold ownership and closes delivered file and fragment links`, async (context) => {
     const parent = mkdtempSync(path.join(tmpdir(), 'template-documentation-'));
-    context.after(() => rmSync(parent, { recursive: true, force: true }));
+    context.after(() => rmSync(parent, { recursive: true, force: true, maxRetries: 3 }));
     const destination = path.join(parent, 'project');
     await cloneRepository(
       source,
@@ -45,8 +45,8 @@ for (const scenario of scenarios) {
       'docs/common',
       'docs/template-repository',
       'docs/provider-inventory.md',
-      'scripts/generation',
-      'scripts/templates',
+      'scripts/generation/create.mjs',
+      'scripts/templates/generate.mjs',
     ])
       assert.equal(existsSync(path.join(destination, absent)), false, absent);
     for (const guide of [
@@ -75,7 +75,7 @@ for (const scenario of scenarios) {
 
 test('app addition checks incoming guides without validating or rewriting preexisting user docs', async (context) => {
   const parent = mkdtempSync(path.join(tmpdir(), 'owned-documentation-'));
-  context.after(() => rmSync(parent, { recursive: true, force: true }));
+  context.after(() => rmSync(parent, { recursive: true, force: true, maxRetries: 3 }));
   const destination = path.join(parent, 'project');
   await cloneRepository(source, destination, { bare: true }, { run: noCommands });
   const owned = path.join(destination, 'docs/user-guide.md');
@@ -96,7 +96,7 @@ test('app addition checks incoming guides without validating or rewriting preexi
 
 test('invalid foundation documentation fails before publishing an output and preserves source inputs', async (context) => {
   const parent = mkdtempSync(path.join(tmpdir(), 'broken-template-documentation-'));
-  context.after(() => rmSync(parent, { recursive: true, force: true }));
+  context.after(() => rmSync(parent, { recursive: true, force: true, maxRetries: 3 }));
   const fixture = path.join(parent, 'source');
   copySource(source, fixture, ['packages/site', 'packages/adapters']);
   git(fixture, ['init', '--quiet', '--initial-branch=main']);

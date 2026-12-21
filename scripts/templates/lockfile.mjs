@@ -109,3 +109,24 @@ export function extendLockfile(source, target, plan, entries) {
     })
   );
 }
+
+/** New packages reuse this target's tooling graph, including its environment peers. */
+export function seedPackageImporter(target, directory) {
+  const filename = path.join(target, 'pnpm-lock.yaml');
+  const lock = parse(readFileSync(filename, 'utf8'));
+  if (lock.importers[directory]) throw new Error('Lockfile importer already exists: ' + directory);
+  const manifest = readJson(path.join(target, directory, 'package.json'));
+  const root = Object.assign({}, ...DEPENDENCY_GROUPS.map((group) => lock.importers['.'][group]));
+  const importer = {};
+  for (const group of DEPENDENCY_GROUPS) {
+    const entries = Object.entries(manifest[group] ?? {}).flatMap(([name, specifier]) => {
+      const resolution = root[name];
+      return resolution?.specifier === specifier && !resolution.version.startsWith('link:')
+        ? [[name, resolution]]
+        : [];
+    });
+    if (entries.length) importer[group] = Object.fromEntries(entries);
+  }
+  lock.importers[directory] = importer;
+  writeFileSync(filename, stringify(lock));
+}

@@ -16,7 +16,7 @@
     "start": "node scripts/run-app.mjs start",
     "build:packages": "node scripts/run-workspace.mjs build:packages",
     "build": "node scripts/run-app.mjs build",
-    "clean": "pnpm -r --if-present clean",
+    "clean": "pnpm -r run --if-present clean",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "node scripts/run-workspace.mjs lint",
@@ -49,7 +49,9 @@
     "release:text-catalog": "node scripts/release-text-catalog.mjs",
     "verify:release:text-catalog": "node scripts/verify-text-catalog-release.mjs",
     "release:json-resources": "node scripts/release-json-resources.mjs",
-    "verify:release:json-resources": "node scripts/verify-json-resources-release.mjs"
+    "verify:release:json-resources": "node scripts/verify-json-resources-release.mjs",
+    "package:add": "node scripts/package-add.mjs",
+    "test:package-add": "node scripts/test-package-add.mjs"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",

@@ -60,3 +60,14 @@ When intentionally changing dependencies, reconcile with pnpm install
 --no-frozen-lockfile, then verify pnpm install --frozen-lockfile. Ordinary CI and
 bootstrap stay frozen. --offline requires a populated local store; it is not a
 promise that a first installation needs no network.
+
+## Add a Node library
+
+Run `pnpm package:add date-tools --layer shared` at this repository's root.
+Frontend/Twig require `--layer shared|site|adapters`; generated Node projects use
+`pnpm package:add date-tools` in `packages/*` and reject `--layer`.
+Only Node libraries are supported. `--offline` uses an already populated store.
+The command creates a private ESM package from the registered, locally delivered
+scaffold, checks workspace policy, reconciles the lockfile and installs frozen
+with lifecycle scripts disabled. It preserves existing edits and does not stage
+or commit. Review the new package and lockfile together; `--help` lists flags.

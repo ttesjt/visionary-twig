@@ -1,7 +1,11 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { readDelivery } from './delivery.mjs';
-import { markdownFiles, checkDocumentationLinks } from '../lib/documentation-links.mjs';
+import {
+  markdownFiles,
+  checkDocumentationLinks,
+  rewriteMarkdownLinks,
+} from '../lib/documentation-links.mjs';
 
 export { markdownFiles } from '../lib/documentation-links.mjs';
 
@@ -46,18 +50,12 @@ export function rewriteDeliveredDocumentation(
     }
   for (const [file, origin] of origins) {
     const outputRelative = path.relative(target, file).split(path.sep).join('/');
-    const content = readFileSync(file, 'utf8')
-      .replace(/\]\(([^)]+)\)/gu, (original, value) => {
-        if (/^[a-z][a-z0-9+.-]*:/iu.test(value) || value.startsWith('#')) return original;
-        const [pathname, fragment] = value.split('#');
-        const resolved = path.posix.normalize(
-          path.posix.join(path.posix.dirname(origin), pathname)
-        );
-        const translated = mapping(resolved);
-        if (translated === resolved && !existsSync(path.join(target, translated))) return original;
-        const relative = path.posix.relative(path.posix.dirname(outputRelative), translated) || '.';
-        return '](' + relative + (fragment ? '#' + fragment : '') + ')';
-      })
+    const content = rewriteMarkdownLinks(readFileSync(file, 'utf8'), (pathname) => {
+      const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(origin), pathname));
+      const translated = mapping(resolved);
+      if (translated === resolved && !existsSync(path.join(target, translated))) return pathname;
+      return path.posix.relative(path.posix.dirname(outputRelative), translated) || '.';
+    })
       .replaceAll('docs/common/', 'docs/')
       .replaceAll('docs/template-repository/', 'docs/');
     writeFileSync(file, content);

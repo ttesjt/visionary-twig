@@ -10,7 +10,7 @@
     "start": "node scripts/run-app.mjs start",
     "build:packages": "node scripts/run-workspace.mjs build:packages",
     "build": "node scripts/run-app.mjs build",
-    "clean": "pnpm -r --if-present clean",
+    "clean": "pnpm -r run --if-present clean",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "node scripts/run-workspace.mjs lint",
@@ -33,7 +33,8 @@
     "bootstrap": "node scripts/bootstrap.mjs",
     "apps:list": "node scripts/list-apps.mjs",
     "content:prepare": "node scripts/prepare-app.mjs --kind content",
-    "content:check": "node scripts/prepare-app.mjs --kind content --check"
+    "content:check": "node scripts/prepare-app.mjs --kind content --check",
+    "package:add": "node scripts/package-add.mjs"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",

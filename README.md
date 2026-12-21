@@ -136,3 +136,9 @@ assets retain their own licenses.
 The separately installed resource packages retain their MIT licenses.
 
 README structure inspired by [Best-README-Template](https://github.com/othneildrew/Best-README-Template).
+
+## Add a Node package
+
+From the repository root, run `pnpm package:add date-tools --layer shared`.
+Use `pnpm package:add --help` for options. Review the new package and lockfile,
+replace the example behavior and run `pnpm validate` before committing.

@@ -31,11 +31,11 @@ before(async () => {
     { run: noCommands }
   );
 });
-after(() => rmSync(root, { recursive: true, force: true }));
+after(() => rmSync(root, { recursive: true, force: true, maxRetries: 3 }));
 function target(context) {
   const folder = path.join(root, 'case-' + Math.random().toString(36).slice(2));
   git(base, ['clone', '--quiet', '--no-local', '--', base, folder]);
-  context.after(() => rmSync(folder, { recursive: true, force: true }));
+  context.after(() => rmSync(folder, { recursive: true, force: true, maxRetries: 3 }));
   return folder;
 }
 const head = (folder) => git(folder, ['rev-parse', 'HEAD']).trim();
@@ -272,7 +272,7 @@ test('pre-commit hooks remain active; rejection restores tracked files and index
 
 test('library-only creation uses the same baseline and remains a valid target for later apps', async (context) => {
   const folder = path.join(root, 'library-project');
-  context.after(() => rmSync(folder, { recursive: true, force: true }));
+  context.after(() => rmSync(folder, { recursive: true, force: true, maxRetries: 3 }));
   await cloneRepository(
     source,
     folder,

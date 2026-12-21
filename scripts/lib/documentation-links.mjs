@@ -142,3 +142,12 @@ export function checkDocumentationLinks(root, files = markdownFiles(root)) {
   }
   return errors;
 }
+
+/** Reuse the generator's inline Markdown relocation for a new owning directory. */
+export function rewriteMarkdownLinks(content, relocate) {
+  return content.replace(/\]\(([^)]+)\)/gu, (original, value) => {
+    if (/^[a-z][a-z0-9+.-]*:/iu.test(value) || value.startsWith('#')) return original;
+    const [pathname, fragment] = value.split('#');
+    return '](' + relocate(pathname) + (fragment ? '#' + fragment : '') + ')';
+  });
+}

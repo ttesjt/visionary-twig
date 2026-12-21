@@ -81,3 +81,9 @@ Original materials from Visionary Twig are available under
 You can replace or remove the root `LICENSE` and update the `license` field in
 `package.json` to reflect your choice. Attribution to Visionary Twig is optional.
 Third-party code and assets retain their own licenses.
+
+## Add a Node package
+
+From the repository root, run `pnpm package:add date-tools --layer shared`.
+Use `pnpm package:add --help` for options. Review the new package and lockfile,
+replace the example behavior and run `pnpm validate` before committing.

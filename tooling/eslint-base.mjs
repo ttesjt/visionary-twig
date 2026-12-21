@@ -14,6 +14,7 @@ export function eslintBase(root) {
         '**/coverage/**',
         '**/*.tsbuildinfo',
         '.cache/**',
+        '.twig/**',
       ],
     },
     { ...js.configs.recommended, files: ['**/*.{js,mjs}'] },
