@@ -6,6 +6,7 @@ import { formatProject } from './format.mjs';
 import { planProject } from './plan.mjs';
 import { writeWorkspaceConfiguration, copyWorkspaceFoundation } from './delivery.mjs';
 import { rewriteDeliveredDocumentation } from './documentation.mjs';
+import { deliverPackageScaffold } from './package-scaffold.mjs';
 import { materializePackages } from './materialize.mjs';
 
 /** Assemble source in a new directory; execution and Git transactions have a separate owner. */
@@ -19,6 +20,7 @@ export async function createTemplateProject(root, destination, options = {}) {
   mkdirSync(destination);
   try {
     copyWorkspaceFoundation(root, destination, plan.preset);
+    await deliverPackageScaffold(root, destination);
     const contributions = await materializePackages(destination, plan);
     writeWorkspaceConfiguration(root, destination, plan, contributions);
     rewritePackageNames(destination, Object.entries(plan.mapping.packages));

@@ -43,12 +43,37 @@ workspaceKind scripts, library formats, React peers and test placement.
 This section implements M1's standard-package-starting-point requirement. A formal
 scaffold is copyable starter source; a reference package demonstrates the engineering
 contract but also contains real implementation that must not be copied wholesale.
-There is no general in-workspace library/package creation command today.
+Create a Node library with `pnpm package:add <name> --layer shared|site|adapters` at the repository root. The layer is required; other package kinds retain their manual creation routes.
 
 shared/site/adapters describe dependency layers, not additional workspaceKind values.
 A concrete adapter uses the appropriate library format; adapters owning provider SDKs
 list those SDKs in workspaceAdapter.providerPackages. There is no separate adapter
 scaffold. Follow the adapter restrictions above.
+
+### Node library creation
+
+```sh
+pnpm package:add date-tools --layer shared
+pnpm package:add domain-tools --layer site
+pnpm package:add storage-port --layer adapters --offline
+```
+
+Use an unscoped lowercase directory ID; the root scope is inherited. Only
+`node-library` is supported. The command uses the registered Node scaffold,
+relocates shared TypeScript/Vitest references and README links, checks existing
+workspace policy, reconciles the lockfile in isolation and performs a frozen
+installation with lifecycle scripts disabled. It never stages or commits.
+Review the package and lockfile, replace the example with meaningful behavior,
+then run `pnpm clean` and `pnpm validate` before committing.
+
+Existing edits and custom files are preserved. Duplicate names across layers,
+existing destinations, symlinks, escaping paths and concurrent root configuration
+changes are rejected. Failed source publication is rolled back; a failed install
+may require a frozen reinstall to refresh disposable `node_modules` links.
+The local `.twig/package-scaffold` in generated projects is inactive scaffolding,
+independent of any example package, original checkout or network access to Twig.
+`--offline` requires a populated pnpm store. Templates cannot be selected by path.
+Layer dependency restrictions apply to the resulting package and all dependency groups.
 
 ### Manual library and stylesheet creation
 
@@ -90,7 +115,7 @@ pnpm library:clone --output ../new-library-workspace --name @example/workspace
 ```
 
 The generator adapts the selected starters, copies their shared dependencies and
-performs the documented install/preparation/validation workflow. Templates and
+performs the documented install/preparation/validation workflow. The registered Node scaffold ships as inactive package-generation input; app templates and
 source maintenance tools remain here. Use template:clone --target <existing-monorepo> --name <app-name> to append an app.
 There is no in-place source-repository app creation command.
 

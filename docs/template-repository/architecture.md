@@ -12,7 +12,7 @@ Bare mode has no app, site or adapter implementation. Default mode adds one plai
 app named web; template:clone later injects one app with its necessary optional
 package closure. Each task has its own independently installable commit. Hooks
 contribute root requirements while the generator owns conflict checks, installation,
-qualification and Git publication. Source templates/maintenance tools, private data
+qualification and Git publication. App source templates/maintenance tools, private data
 and source Git history are excluded. See [generation](generation.md).
 
 ## Dependency layers
@@ -107,6 +107,7 @@ acceptance. Source validation does not require an existing app. Independent clon
 acceptance verifies installation, default/custom preparation, production builds,
 SSR/CSR/language behavior and frozen reinstalls using the public generator.
 
-Source generation/verification tools stay in this repository. Generated projects
+App generation/verification tools stay in this repository; the registered Node
+scaffold and shared package-generation helpers travel with new workspaces. Generated projects
 retain the applicable workspace runners, standards, tests and documentation and
 can be maintained without the source repository or external engineering records.

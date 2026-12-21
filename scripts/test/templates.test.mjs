@@ -154,7 +154,7 @@ test('full clone uses template hooks and supports renamed scope and app director
   for (const absent of [
     'packages/templates',
     '.git',
-    'scripts/templates',
+    'scripts/templates/generate.mjs',
     'scripts/test/page-error-verification.test.mjs',
     'scripts/clone-template.mjs',
     'apps/editor/template',

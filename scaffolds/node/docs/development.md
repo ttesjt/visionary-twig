@@ -28,11 +28,30 @@ the workspace's local dependencies and source.
 
 ## Add a package
 
-Use `packages/example-library` as a starting point. Create a sibling folder
-with the same layout and a distinct package name in the root scope. Copy its
-tracked source, configs and tests, then adapt the public exports, README and
-sample behavior. Run `pnpm install` when changing the workspace or dependencies
-and commit the resulting lockfile.
+Run the same command at the repository root for each new Node library:
+
+```sh
+pnpm package:add date-tools
+pnpm package:add format-tools --offline
+```
+
+The unscoped lowercase ID becomes `<root-scope>/date-tools` in
+`packages/date-tools`. Node workspaces reject `--layer`; Twig and frontend
+workspaces require `--layer shared|site|adapters`. Only `node-library` is supported.
+The registered template is delivered under `.twig/package-scaffold` as inactive
+source, so renamed/deleted/customized example packages are never used as templates.
+No original Twig checkout or network access to Twig is required.
+
+The command relocates configs, tests and README links, checks package policy,
+reconciles the lockfile in isolation and installs frozen with lifecycle scripts
+disabled. `--offline` requires a populated pnpm store. Existing source, metadata,
+custom files, history and staged changes remain user-owned; nothing is staged or
+committed. Duplicate names, existing paths, symlinks, escaping IDs and concurrent
+root configuration changes fail safely. Failed source publication rolls back;
+a failed install may require a frozen reinstall to refresh disposable links.
+Replace the greeting example, declare actual dependencies, then run `pnpm clean`
+and `pnpm validate`. Review and commit the new package and lockfile together.
+Use `pnpm package:add --help` for the supported options.
 
 To consume another local package, declare the dependency from the consumer:
 

@@ -2,7 +2,8 @@
 
 The source repository maintains framework packages and source templates. It has no
 consuming apps or default host. Generated projects retain the same generic runners
-for their own apps; template maintenance and generation stay in the source repo.
+for their own apps; app-template maintenance and independent workspace/app
+generation stay in the source repo. Local Node package creation is delivered.
 
 ## Source maintenance and independent generation
 
@@ -107,3 +108,14 @@ Data-bearing templates optionally support `--setup` and `--setup-with-demo`
 on both clone commands. The first initializes local storage; the second also
 delivers and imports the template's demo inputs. Templates declare support and
 commands through the [generation contract](generation.md#optional-local-setup).
+
+## Add a Node library
+
+Run `pnpm package:add date-tools --layer shared` at this repository's root.
+Frontend/Twig require `--layer shared|site|adapters`; generated Node projects use
+`pnpm package:add date-tools` in `packages/*` and reject `--layer`.
+Only Node libraries are supported. `--offline` uses an already populated store.
+The command creates a private ESM package from the registered, locally delivered
+scaffold, checks workspace policy, reconciles the lockfile and installs frozen
+with lifecycle scripts disabled. It preserves existing edits and does not stage
+or commit. Review the new package and lockfile together; `--help` lists flags.

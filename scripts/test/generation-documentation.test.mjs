@@ -39,11 +39,18 @@ test('bare delivery has complete target guides, preserves common standards and c
     'docs/common',
     'docs/template-repository',
     'scaffolds',
-    'scripts/generation',
-    'scripts/templates',
+    'scripts/generation/create.mjs',
+    'scripts/generation/append.mjs',
+    'scripts/templates/generate.mjs',
     'packages/templates',
   ])
     assert.equal(existsSync(path.join(target, file)), false);
+  assert.ok(
+    existsSync(
+      path.join(target, '.twig/package-scaffold/packages/templates/node-library/package.json')
+    )
+  );
+  assert.ok(existsSync(path.join(target, 'scripts/package-add.mjs')));
   assert.doesNotMatch(
     readFileSync(path.join(target, 'eslint.config.js'), 'utf8'),
     /packages\/templates/

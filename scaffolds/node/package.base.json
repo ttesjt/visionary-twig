@@ -8,7 +8,7 @@
     "preinstall": "node scripts/require-pnpm.mjs",
     "build": "node scripts/run-packages.mjs build",
     "dev": "node scripts/run-packages.mjs dev",
-    "clean": "pnpm -r --if-present clean",
+    "clean": "pnpm -r run --if-present clean",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "node scripts/run-packages.mjs lint",
@@ -19,7 +19,8 @@
     "test:coverage": "node scripts/run-packages.mjs test --coverage",
     "test:tooling": "node --test scripts/test/*.test.mjs",
     "check:workspace": "node scripts/check-workspace.mjs",
-    "validate": "node scripts/run-packages.mjs validate"
+    "validate": "node scripts/run-packages.mjs validate",
+    "package:add": "node scripts/package-add.mjs"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
@@ -29,6 +30,7 @@
     "prettier": "catalog:",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "yaml": "catalog:"
   }
 }

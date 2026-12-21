@@ -67,6 +67,10 @@ using detached checkouts with frozen installation. The check also builds and
 tests the generated library, adds a local consumer, imports its built public API
 in Node and checks dependency and export violations.
 
+Run `pnpm test:package-add` for the actual Twig CLI and independent Node/frontend
+package addition after removing the example package, including consecutive creation,
+public peer imports, frozen installation, clean validation and failure checks.
+
 For frontend projects:
 
 ```sh
